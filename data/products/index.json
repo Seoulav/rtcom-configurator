@@ -241,6 +241,26 @@
       "cardImage": "hds-42mu-front.webp"
     },
     {
+      "id": "hexa-01",
+      "group": "distribution",
+      "productName": "HEXA-01",
+      "model": "HEXA-01",
+      "aliases": [
+        "HEXA01"
+      ],
+      "itemType": "PRODUCT",
+      "categories": [
+        "영상",
+        "Video",
+        "Audio Extractor"
+      ],
+      "english": "HDMI audio extractor with down-mixing: S/PDIF coaxial and analog stereo outputs, up to WUXGA 1920x1200 @ 60Hz",
+      "korean": "HDMI 신호에서 오디오를 추출해 S/PDIF 동축과 아날로그 스테레오로 출력하고 다운믹스하는 HDMI 오디오 추출기다.",
+      "catalogPages": null,
+      "packageStatus": "VERIFIED",
+      "cardImage": "hexa-01-front-art.webp"
+    },
+    {
       "id": "ct101-u-cr101-u",
       "group": "extender",
       "productName": "CT101-U / CR101-U",

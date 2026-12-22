@@ -410,7 +410,7 @@ const nextToLinks=async pg=>{await pg.click('[data-action="next"]');if(await pg.
     // 0.33 — 제품정보 글래스 디자인(rt-pg-*)으로 목록·상세 마크업이 바뀌었다.
     await page.click('a[data-view-tab="products"]');
     await page.waitForSelector('.rt-pg-gridcard');
-    check('제품정보 탭을 누르면 구성기를 숨기고 제품 33종 목록(0.64 SPX-TX/RX, 0.72 XDM-PSU, 0.121 HD-D102U Rack마운트, 0.157 SPX-R6, 0.223 XDM-MR4S 포함)을 표시',await page.locator('.rt-configurator-view').isHidden()&&await page.locator('.rt-pg-gridcard').count()===33);
+    check('제품정보 탭을 누르면 구성기를 숨기고 제품 34종 목록(0.64 SPX-TX/RX, 0.72 XDM-PSU, 0.121 HD-D102U Rack마운트, 0.157 SPX-R6, 0.223 XDM-MR4S, 0.280 HEXA-01 포함)을 표시',await page.locator('.rt-configurator-view').isHidden()&&await page.locator('.rt-pg-gridcard').count()===34);
     await page.click('[data-product-filter="extender"]');
     check('전송기 분류는 16종(0.64 SPX-TX/RX, 0.72 XDM-PSU, 0.157 SPX-R6, 0.223 XDM-MR4S 포함)',await page.locator('.rt-pg-gridcard').count()===16);
     await page.click('[data-product-filter="all"]');
@@ -437,7 +437,7 @@ const nextToLinks=async pg=>{await pg.click('[data-action="next"]');if(await pg.
     await page.goBack();
     await page.waitForSelector('.rt-pg-gridcard');
     check('제품정보 목록의 첫 카드는 XDM(0.125, 사용자 요청 "XDM이 처음으로 나오게해")',(await page.locator('.rt-pg-gridcard').first().getAttribute('href'))==='product-xdm.html#products/xdm');
-    check('뒤로가기로 상세에서 제품 목록으로 돌아감',new URL(page.url()).hash==='#products'&&await page.locator('.rt-pg-gridcard').count()===33);
+    check('뒤로가기로 상세에서 제품 목록으로 돌아감',new URL(page.url()).hash==='#products'&&await page.locator('.rt-pg-gridcard').count()===34);
     // 0.154 제품정보 프레임 정면·후면 팝업: 위아래로 쌓일 때 두 그림의 가로폭이 같아야 한다(사용자 요청 2026-09-29).
     await page.goto(`${home}#products/spx`,{waitUntil:'networkidle'});
     await page.click('[data-pg-frame="SPX-M1620"]');
@@ -1064,6 +1064,15 @@ const nextToLinks=async pg=>{await pg.click('[data-action="next"]');if(await pg.
     // 0.227 XDM-MR4S 03 Signal Flow(매트릭스 카드 ↔ MR4S 카드 4장)와 구성기 04 전송기 "XDM-MR4S 랙 장착" 스위치(사용자 결정 2026-10-16).
     const mr4Flow=await page.evaluate(()=>{const w=document.querySelector('.rt-pg-svg-wrap[aria-label^="XDM-MR4S Signal Flow"]');const t=w?.textContent||'';return {svg:!!w,cards:['XDM-FIS100','XDM-FOS100','XDM-CIS100','XDM-COS100'].every(c=>t.includes(c)),power:/원격 전원 공급 불가/.test(t)}});
     check('XDM-MR4S 03 Signal Flow에 매트릭스 카드 4종과 MR4S 카드 줄, 원격 전원 공급 불가 안내가 나옴',mr4Flow.svg&&mr4Flow.cards&&mr4Flow.power,JSON.stringify(mr4Flow));
+    // 0.280 HEXA-01(HDMI 오디오 추출기, 사용자 제공 매뉴얼 Rev.02·소개서 KV.03, 사용자 결정 2026-12-22): 로고 없는 평면 그림 전면·후면 단자 지도(번호 6·5개),
+    // 딥 스위치 3행(빨간 스위치, ON이 위), 매뉴얼 버튼(PDF.js), 오디오 추출 신호 흐름, 목록·검색(별칭 HEXA01)에서 보이는지 확인한다.
+    await page.goto(`${home}#products/hexa-01`,{waitUntil:'networkidle'});
+    await page.waitForSelector('#rt-pg-title');
+    const hexa=await page.evaluate(()=>{const s=[...document.querySelectorAll('section')].find(s=>/Port Map/i.test(s.querySelector('h2')?.textContent||''));const flow=[...document.querySelectorAll('.rt-pg-svg-wrap svg')].map(x=>x.textContent).join(' ');return {title:document.querySelector('#rt-pg-title')?.textContent,front:!!s?.innerHTML.includes('hexa-01-front-art.webp'),rear:!!s?.innerHTML.includes('hexa-01-rear-art.webp'),ports:[...(s?.querySelectorAll('.rt-pg-ports')||[])].map(x=>x.children.length),dipRows:document.querySelectorAll('.rt-pg-dip .rt-pg-dip-row').length,manual:!!document.querySelector('.rt-pg-doc[data-doc="Manual"] button.rt-pg-doc-open[data-doc-kind="pdfjs"]'),catalog:!!document.querySelector('.rt-pg-doc[data-doc="Catalog"]'),dipTitle:document.querySelector('.rt-pg-dip h2')?.textContent||'',hz2:/60Hz\s*60Hz/.test(flow),flowAudio:/추출|S\/PDIF|Analog/i.test(flow),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length,overflow:document.documentElement.scrollWidth>innerWidth}});
+    check('HEXA-01 상세에 전면·후면 그림 단자 지도(번호 6·5개), 딥 스위치 3행, 매뉴얼 버튼(PDF.js, 카탈로그 버튼 없음), 오디오 추출 신호 흐름이 나오고 깨진 사진·가로 넘침이 없음',/HEXA-01/.test(hexa.title||'')&&hexa.front&&hexa.rear&&hexa.ports.join()==='6,5'&&hexa.dipRows===3&&hexa.manual&&!hexa.catalog&&hexa.flowAudio&&!hexa.hz2&&!/전면\s*전면/.test(hexa.dipTitle)&&hexa.dipTitle.includes('전면 딥 스위치')&&!hexa.broken&&!hexa.overflow,JSON.stringify(hexa));
+    // 바로 뒤의 XDM-MR4S 검사들이 MR4S 화면을 전제로 하므로 화면을 되돌려 놓는다.
+    await page.goto(`${home}#products/xdm-mr4s`,{waitUntil:'networkidle'});
+    await page.waitForSelector('#rt-pg-title');
     // 0.267 XDM-MR4S 03 Signal Flow도 "크게 보기"(CAD식 이동·확대 창). 버튼과 그림 누르기 둘 다 열린다(사용자 요청 2026-11-16).
     const mr4Zoom=await (async()=>{
       const btn=await page.$$eval('[data-flow-zoom]',els=>els.length);

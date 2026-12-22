@@ -1,6 +1,7 @@
 // 공유 미리보기 이미지(1200×630 JPEG)를 만든다. 카카오톡·슬랙·페이스북 같은 곳에 링크를 붙였을 때 제품 이름과 사진이 보이게 하는 용도다.
 // 결과는 output/design/assets/share/<제품id>.jpg 와 site.jpg(사이트 첫 화면용)이며 저장소에 넣는다(사이트 배포 때 이 파일을 그대로 복사한다).
 // 제품 사진·이름·설명이 바뀌면 다시 실행한다: NODE_PATH=$(npm root -g) node scripts/tools/make_share_cards.cjs
+// 제품 id를 인자로 주면 그 제품 이미지만 만든다(0.280, 새 제품을 추가할 때 기존 이미지를 건드리지 않으려는 용도): node scripts/tools/make_share_cards.cjs hexa-01
 // (playwright가 필요하다. 배포 빌드(package-site.cjs)는 이 도구를 실행하지 않고 만들어 둔 이미지만 복사한다.)
 const fs=require('node:fs');
 const os=require('node:os');
@@ -51,6 +52,12 @@ async function main(){
   });
   // 사이트 첫 화면용: 매트릭스 시리즈 세 장을 나란히 보여 준다.
   jobs.push({name:'site',title:'RTCOM Configurator',subtitle:'XDM·SPX·VDM 매트릭스 카드 구성과 알티컴 제품정보',chip:'알티컴 공개 사이트',photos:['xdm','spx','vdm'].map(name=>dataUri(path.join(root,`output/design/assets/${name}.jpg`)))});
+  const only=process.argv.slice(2);
+  if(only.length){
+    const known=new Set(jobs.map(job=>job.name));
+    for(const name of only)if(!known.has(name)){console.error(`알 수 없는 이름: ${name}`);process.exit(1)}
+    jobs.splice(0,jobs.length,...jobs.filter(job=>only.includes(job.name)));
+  }
   const browser=await chromium.launch();
   const page=await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
   const tmp=path.join(os.tmpdir(),`rtcom-share-card-${process.pid}.html`);
