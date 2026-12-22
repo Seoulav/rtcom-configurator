@@ -1,0 +1,503 @@
+{
+  "id": "hexa-01",
+  "group": "distribution",
+  "manufacturer": "RTCOM",
+  "productName": "HEXA-01",
+  "model": "HEXA-01",
+  "aliases": [
+    "HEXA01"
+  ],
+  "series": "HDMI Audio Extractor",
+  "itemType": "PRODUCT",
+  "categories": [
+    "영상",
+    "Video",
+    "Audio Extractor"
+  ],
+  "english": "HDMI audio extractor with down-mixing: S/PDIF coaxial and analog stereo outputs, up to WUXGA 1920x1200 @ 60Hz",
+  "korean": "HDMI 신호에서 오디오를 추출해 S/PDIF 동축과 아날로그 스테레오로 출력하고 다운믹스하는 HDMI 오디오 추출기다.",
+  "subtitle": "HDMI Audio Extractor · S/PDIF·아날로그 스테레오 출력",
+  "lead": "HDMI 신호에서 **오디오를 추출**해 S/PDIF 동축과 아날로그 스테레오로 출력합니다. 멀티채널 오디오는 2채널로 다운믹스하고, HDMI 출력의 오디오는 켜고 끌 수 있습니다.",
+  "catalogPages": "",
+  "verificationSummary": "사용자 제공 HEXA-01 사용설명서 Rev.02(8쪽, 2026-12-22)의 제품 특징·일반사양·기술사양·사용환경·스위치 설정·EDID 설정·LED 표시에서 확인했다. 사용자 제공 제품 소개서 KV.03(1쪽)은 매뉴얼과 값이 다른 항목(HDMI 규격·데이터 전송 속도·크기·동작 온도·3D)에서 매뉴얼을 기준으로 하고(사용자 결정 2026-12-22), 소개서에만 있는 다운믹스 범위·입력 오디오 형식·전원 스위치·랙 날개를 더했다. 소개서 무게 항목은 다른 제품 값이 적혀 있어 쓰지 않았다. 소개서 사진에 다른 회사 로고가 있고 해상도가 낮아 화면 그림은 사용자 결정(2026-12-22 \"평면 그래픽\")에 따라 사진의 앞면·뒷면 배치대로 새로 그렸다.",
+  "packageStatus": "VERIFIED",
+  "overview": "HEXA-01은 HDMI의 디지털 영상·음성 신호에서 음성을 추출하고 다운믹스해 S/PDIF와 2채널 스테레오 오디오로 분리해 쓰는 HDMI 오디오 추출기다. 컴팩트한 크기와 저전력 설계로 HDMI의 음성 신호를 손쉽게 분리해 쓸 수 있다.\n\nHDMI·S/PDIF 동축·밸런스/언밸런스 아날로그 스테레오(5핀 피닉스)로 출력하며 최대 WUXGA 1920x1200 @ 60Hz와 480p~1080i/p 해상도를 지원한다. 전면 딥 스위치로 HDMI 오디오 출력 켜기·끄기, EDID 선택(내장 EDID·디스플레이 EDID), 오디오 선택(멀티채널·2채널)을 설정하고, 전면 LED로 영상·HDCP·EDID·오디오 입력과 다운믹스 상태를 확인한다.",
+  "images": [
+    {
+      "role": "Front",
+      "file": "hexa-01-front-art.webp",
+      "alt": "HEXA-01 전면 그림(펌웨어 단자·상태 LED·오디오 LED·딥 스위치 A·B·C·SAVE·전원 스위치)",
+      "note": "Front · 제품 소개서 사진의 전면 배치를 로고 없이 평면 그림으로 다시 그림(scripts/tools/draw_hexa01_panels.cjs)",
+      "provider": "RTCOM",
+      "model": "HEXA-01",
+      "source": "S1",
+      "officialSource": true,
+      "verificationStatus": "FOUND",
+      "resolution": "2000×650"
+    },
+    {
+      "role": "Rear",
+      "file": "hexa-01-rear-art.webp",
+      "alt": "HEXA-01 후면 그림(HDMI IN·OUT, DC IN, SPDIF OUT, ANALOG OUT)",
+      "note": "Rear · 제품 소개서 사진의 후면 배치를 평면 그림으로 다시 그림(scripts/tools/draw_hexa01_panels.cjs). DC IN 단자 모양은 소개서 사진 기준",
+      "provider": "RTCOM",
+      "model": "HEXA-01",
+      "source": "S1",
+      "officialSource": true,
+      "verificationStatus": "FOUND",
+      "resolution": "2000×650"
+    }
+  ],
+  "imageStatuses": [
+    {
+      "role": "Main",
+      "status": "MISSING"
+    },
+    {
+      "role": "Front",
+      "status": "FOUND"
+    },
+    {
+      "role": "Rear",
+      "status": "FOUND"
+    },
+    {
+      "role": "Perspective",
+      "status": "MISSING"
+    }
+  ],
+  "documents": [
+    {
+      "type": "Manual",
+      "status": "FOUND",
+      "title": "HEXA-01 사용설명서 Rev.02",
+      "language": "ko",
+      "note": "사용자 제공 매뉴얼 공개본(2026-12-22 사용자 결정, 작성자 정보를 지운 사본)",
+      "file": "hexa-01-manual.pdf",
+      "preview": "pdfjs"
+    }
+  ],
+  "features": [
+    {
+      "text": "HDMI 오디오 추출 지원(HDMI·S/PDIF 동축·아날로그 스테레오 동시 출력)",
+      "source": "M1"
+    },
+    {
+      "text": "PCM 멀티채널의 2채널 다운믹스 지원(5.1채널 PCM까지, 7.1채널 PCM은 미지원)",
+      "source": "S1"
+    },
+    {
+      "text": "밸런스·언밸런스 아날로그 스테레오 출력 지원(5핀 피닉스 단자)",
+      "source": "M1"
+    },
+    {
+      "text": "HDMI 오디오 출력 켜기·끄기, 멀티채널·2채널 오디오 선택 지원",
+      "source": "M1"
+    },
+    {
+      "text": "EDID 설정 지원(내장 EDID·디스플레이 EDID 선택)",
+      "source": "M1"
+    },
+    {
+      "text": "HDCP 지원, 최대 WUXGA 1920x1200 @ 60Hz 지원",
+      "source": "M1"
+    },
+    {
+      "text": "영상·HDCP·EDID·오디오 상태 표시 LED 지원",
+      "source": "M1"
+    },
+    {
+      "text": "랙 날개 제공",
+      "source": "S1"
+    }
+  ],
+  "specifications": [
+    {
+      "group": "Video",
+      "name": "비디오 해상도",
+      "value": "최대 WUXGA 1920x1200 @ 60Hz, 480p~1080i/p",
+      "unit": "",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Video",
+      "name": "데이터 전송 속도",
+      "value": "2.25",
+      "unit": "Gbps",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Video",
+      "name": "주파수 대역",
+      "value": "25~165",
+      "unit": "MHz",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Video",
+      "name": "HDMI 규격",
+      "value": "HDMI 1.3",
+      "unit": "",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Video",
+      "name": "HDCP",
+      "value": "HDCP 지원",
+      "unit": "",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Video",
+      "name": "입력포트",
+      "value": "1 HDMI Input",
+      "unit": "",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Video",
+      "name": "출력포트",
+      "value": "1 HDMI Output, 1 S/PDIF(Coaxial) Output, 1 Analog Stereo Output",
+      "unit": "",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Audio",
+      "name": "다운믹스",
+      "value": "PCM 멀티채널 → 2채널",
+      "unit": "",
+      "condition": "5.1채널 PCM까지, 7.1채널 PCM은 미지원",
+      "source": "S1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Audio",
+      "name": "입력 오디오",
+      "value": "Dolby TrueHD, DTS-HD Master Audio, 최대 7.1채널",
+      "unit": "",
+      "condition": "최대 192kHz/24bit",
+      "source": "S1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Audio",
+      "name": "아날로그 출력",
+      "value": "스테레오, Balanced·Unbalanced",
+      "unit": "",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Power",
+      "name": "전원",
+      "value": "DC 12V, 3A",
+      "unit": "",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Power",
+      "name": "소비 전력",
+      "value": "36",
+      "unit": "W",
+      "condition": "최대",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Physical",
+      "name": "크기(W×D×H)",
+      "value": "120×113×38",
+      "unit": "mm",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Physical",
+      "name": "무게",
+      "value": "0.46",
+      "unit": "kg",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Environment",
+      "name": "동작 온도",
+      "value": "10~40",
+      "unit": "°C",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Environment",
+      "name": "동작 습도",
+      "value": "10~80",
+      "unit": "%",
+      "condition": "상대습도, 불응축",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Environment",
+      "name": "동작 고도",
+      "value": "최대 3,000",
+      "unit": "m",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    }
+  ],
+  "io": [
+    {
+      "group": "Video",
+      "connector": "HDMI",
+      "signal": "HDMI",
+      "direction": "IN",
+      "quantity": "1",
+      "protocol": "HDMI 1.3",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Video",
+      "connector": "HDMI",
+      "signal": "HDMI",
+      "direction": "OUT",
+      "quantity": "1",
+      "protocol": "HDMI 1.3",
+      "condition": "",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Audio",
+      "connector": "RCA",
+      "signal": "S/PDIF",
+      "direction": "OUT",
+      "quantity": "1",
+      "protocol": "",
+      "condition": "동축(Coaxial) 디지털 오디오",
+      "source": "M1",
+      "verification": "VERIFIED"
+    },
+    {
+      "group": "Audio",
+      "connector": "피닉스 5핀",
+      "signal": "Analog Stereo Audio",
+      "direction": "OUT",
+      "quantity": "1",
+      "protocol": "",
+      "condition": "밸런스·언밸런스 · L+·L-·G·R+·R-",
+      "source": "M1",
+      "verification": "VERIFIED"
+    }
+  ],
+  "related": [],
+  "portMap": [
+    {
+      "title": "전면",
+      "basis": "그래픽 이미지",
+      "image": "Front",
+      "items": [
+        {
+          "n": 1,
+          "label": "FIRMWARE",
+          "desc": "펌웨어 업데이트용 단자",
+          "x1": 258,
+          "x2": 458,
+          "side": "top",
+          "y": 350
+        },
+        {
+          "n": 2,
+          "label": "상태 LED",
+          "desc": "POWER 전원 인가 · VIDEO 영상 입력 · HDCP HDCP 영상 입력 · EDID 설정 정상이면 3~4초 켜졌다 꺼지고 이상이면 계속 깜빡임",
+          "x1": 500,
+          "x2": 776,
+          "side": "top",
+          "y": 255
+        },
+        {
+          "n": 3,
+          "label": "오디오 LED",
+          "desc": "BITSTREAM·MULTI CH·2CH 해당 오디오가 입력되면 켜짐 · DOWN MIX 다운믹스해 출력하면 켜짐",
+          "x1": 874,
+          "x2": 1150,
+          "side": "top",
+          "y": 255
+        },
+        {
+          "n": 4,
+          "label": "딥 스위치 A·B·C",
+          "desc": "1번 HDMI 오디오 출력 · 2번 EDID 선택 · 3번 오디오 선택, 07 딥 스위치 설정 참고",
+          "x1": 1272,
+          "x2": 1413,
+          "side": "top",
+          "y": 312
+        },
+        {
+          "n": 5,
+          "label": "SAVE",
+          "desc": "EDID 설정 저장, 2번 스위치를 바꾼 뒤 누름",
+          "x1": 1478,
+          "x2": 1578,
+          "side": "top",
+          "y": 365
+        },
+        {
+          "n": 6,
+          "label": "전원 스위치",
+          "desc": "제품 전원 ON/OFF",
+          "x1": 1646,
+          "x2": 1883,
+          "side": "top",
+          "y": 85
+        }
+      ]
+    },
+    {
+      "title": "후면",
+      "basis": "그래픽 이미지",
+      "image": "Rear",
+      "items": [
+        {
+          "n": 1,
+          "label": "HDMI IN",
+          "desc": "HDMI 소스 연결, 영상·음성 입력",
+          "x1": 658,
+          "x2": 908,
+          "side": "top"
+        },
+        {
+          "n": 2,
+          "label": "HDMI OUT",
+          "desc": "디스플레이 연결, 영상 출력 · 오디오 출력은 딥 스위치 1번으로 켜기·끄기",
+          "x1": 658,
+          "x2": 908,
+          "side": "bottom",
+          "y": 565
+        },
+        {
+          "n": 3,
+          "label": "SPDIF OUT",
+          "desc": "디지털 오디오(S/PDIF 동축) 출력",
+          "x1": 1178,
+          "x2": 1301,
+          "side": "bottom",
+          "y": 565
+        },
+        {
+          "n": 4,
+          "label": "ANALOG OUT",
+          "desc": "아날로그 스테레오 출력 · 5핀 피닉스(L+·L-·G·R+·R-), 밸런스·언밸런스",
+          "x1": 1403,
+          "x2": 1685,
+          "side": "bottom",
+          "y": 565
+        },
+        {
+          "n": 5,
+          "label": "DC IN",
+          "desc": "외부 전원 어댑터 연결 · DC 12V, 3A",
+          "x1": 200,
+          "x2": 420,
+          "side": "bottom",
+          "y": 565
+        }
+      ]
+    }
+  ],
+  "dipSwitch": {
+    "label": "딥 스위치",
+    "count": 3,
+    "onUp": true,
+    "color": "red",
+    "order": [
+      "on",
+      "off"
+    ],
+    "source": "M1",
+    "rows": [
+      {
+        "n": 1,
+        "title": "HDMI 오디오 출력",
+        "off": {
+          "name": "OFF",
+          "text": "HDMI 오디오 출력을 끈다."
+        },
+        "on": {
+          "name": "ON",
+          "text": "HDMI 오디오 출력을 켠다."
+        }
+      },
+      {
+        "n": 2,
+        "title": "EDID 세팅",
+        "off": {
+          "name": "디스플레이 EDID",
+          "text": "연결한 디스플레이의 EDID로 설정한다."
+        },
+        "on": {
+          "name": "내장 EDID",
+          "text": "내장 EDID로 설정한다."
+        },
+        "note": "스위치를 바꾼 뒤 SAVE 버튼을 눌러야 설정이 바뀐다."
+      },
+      {
+        "n": 3,
+        "title": "오디오 선택",
+        "off": {
+          "name": "2 CH",
+          "text": "2채널 오디오를 선택한다."
+        },
+        "on": {
+          "name": "Multi CH",
+          "text": "멀티채널 오디오를 선택한다."
+        }
+      }
+    ],
+    "apply": "EDID(2번 스위치)는 스위치를 바꾼 뒤 SAVE 버튼을 눌러야 적용된다.",
+    "note": "EDID가 정상으로 설정되면 EDID LED가 3~4초 켜졌다 꺼지고, 정상으로 설정되지 않으면 계속 깜빡인다."
+  },
+  "sources": [
+    {
+      "code": "M1",
+      "name": "HEXA-01 사용설명서 Rev.02",
+      "page": "3-7",
+      "scope": "제조사 공식 출처 — 사용자 제공 PDF(2026-12-22), 제품 상세 매뉴얼 버튼으로 공개(hexa-01-manual.pdf, 작성자 정보를 지운 사본)"
+    },
+    {
+      "code": "S1",
+      "name": "HEXA-01 제품 소개서 KV.03",
+      "page": "1",
+      "scope": "제조사 공식 출처 — 사용자 제공 PDF(2026-12-22), 공개하지 않음. 매뉴얼과 값이 다르면 매뉴얼을 기준으로 함"
+    },
+    {
+      "code": "U",
+      "name": "서울영상테크 SI사업본부 확인",
+      "page": "",
+      "scope": "사용자 결정(2026-12-22) — HEXA-01 제품 등록, 로고 없는 평면 그래픽 사용, 매뉴얼 Rev.02 값 기준, 매뉴얼 공개(작성자 정보 지운 사본), 소개서 PDF 비공개"
+    }
+  ],
+  "issues": []
+}

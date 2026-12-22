@@ -97,7 +97,9 @@
       const is8k=/7680|8k/i.test(haystack);
       const is4k=/4096|3840|4k/i.test(haystack);
       const value=is8k?'8K':is4k?'4K':spec.value.split(',')[0].split('(')[0].trim();
-      const unit=(is4k||is8k)?`${hz?`/${hz}`:''}${chroma?`${hz?' @ ':''}${chroma}`:''}`:[hz&&`${hz}Hz`,chroma].filter(Boolean).join(' ');
+      // 0.280: 4K·8K가 아닌 해상도 값에 "@ 60Hz"가 이미 있으면(HEXA-01 "최대 WUXGA 1920x1200 @ 60Hz") 주사율을 한 번 더 붙이지 않는다.
+      const hzInValue=/\d{2}\s*Hz/i.test(value);
+      const unit=(is4k||is8k)?`${hz?`/${hz}`:''}${chroma?`${hz?' @ ':''}${chroma}`:''}`:[hz&&!hzInValue&&`${hz}Hz`,chroma].filter(Boolean).join(' ');
       return {label:'해상도',value,unit};
     }
     function quickFacts(item){

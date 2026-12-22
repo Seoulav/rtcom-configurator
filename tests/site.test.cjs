@@ -204,7 +204,7 @@ test('public product data (0.19) is valid, brochure-level only and listed in ind
   assert.equal(read('data/products/index.json'),text,'run node scripts/build-product-index.cjs');
   assert.equal(index.schema,'rtcom.products.v1');
   const count=group=>index.products.filter(product=>product.group===group).length;
-  assert.deepEqual({series:count('series'),integrated:count('integrated'),distribution:count('distribution'),extender:count('extender'),cable:count('cable')},{series:3,integrated:2,distribution:8,extender:16,cable:4});
+  assert.deepEqual({series:count('series'),integrated:count('integrated'),distribution:count('distribution'),extender:count('extender'),cable:count('cable')},{series:3,integrated:2,distribution:9,extender:16,cable:4});
   for(const model of EXCLUDED)assert.equal(index.products.some(product=>product.model===model),false,`${model} is excluded like AV Portal`);
   for(const model of ['HD-104U','HD-108U','QMS-44UX','MR-4S'])assert.ok(index.products.some(product=>product.model===model),`missing ${model}`);
   for(const product of index.products)assert.ok(product.cardImage,`${product.id} needs a card image`);
@@ -784,7 +784,7 @@ test('0.223: XDM-MR4S를 별도 제품으로 추가하고 XDM 전송기 카드�
     assert.ok(JSON.parse(read(`data/products/${id}.json`)).related.some(link=>link.target==='xdm-mr4s'),`${id} → xdm-mr4s`);
   }
   assert.ok(!JSON.stringify(JSON.parse(read('data/products/mr-4s.json')).specifications).includes('XDM'),'MR-4S 사양에는 XDM 호환 문구를 넣지 않는다');
-  assert.equal(JSON.parse(read('data/products/index.json')).products.length,33);
+  assert.equal(JSON.parse(read('data/products/index.json')).products.length,34);
 });
 
 test('0.227: XDM-MR4S는 원격 전원 공급 불가, MR-4S는 슬롯 카드로 전송기 전원 공급 가능, MR4S Signal Flow·04 스위치',()=>{
@@ -809,9 +809,9 @@ test('0.260: 전 제품 사진 확대 팝업(B안)과 원형 돋보기',()=>{
   assert.match(src,/function zoomPhotos\(item\)[^]*?img\.role!=='Diagram'&&!seen\.has\(img\.file\)/,'연결 다이어그램과 같은 파일은 사진 확대에서 뺀다');
   for(const cls of ['rt-pg-photo-zoom-bar','rt-pg-photo-zoom-btn','rt-photo-tabs','rt-photo-stage','rt-photo-lens','rt-photo-cap','rt-photo-lens-btn'])assert.match(css,new RegExp(`\\.${cls}\\b`),cls);
   assert.match(css,/\.rt-photo-stage\{[^}]*background:var\(--rt-photo\)/,'다크 모드에서도 사진 바탕은 밝게');
-  // 33개 제품 모두 확대할 실물·그림 사진(다이어그램 제외)이 있고 파일이 있다.
+  // 34개 제품 모두 확대할 실물·그림 사진(다이어그램 제외)이 있고 파일이 있다.
   const ids=JSON.parse(read('data/products/index.json')).products.map(p=>p.id);
-  assert.equal(ids.length,33);
+  assert.equal(ids.length,34);
   for(const id of ids){
     const photos=JSON.parse(read(`data/products/${id}.json`)).images.filter(image=>image.role!=='Diagram');
     assert.ok(photos.length>0,id);
@@ -901,7 +901,7 @@ test('0.272: 제품마다 공유 주소 페이지(share/<id>/)가 있고 미리�
   execFileSync(process.execPath,['scripts/package-site.cjs'],{stdio:'ignore'});
   const site='https://seoulav.github.io/rtcom-configurator/';
   const index=JSON.parse(read('data/products/index.json'));
-  assert.equal(index.products.length,33);
+  assert.equal(index.products.length,34);
   for(const item of index.products){
     const html=read(`dist/share/${item.id}/index.html`);
     const meta=key=>{const found=html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`));assert.ok(found,`${item.id} ${key} 없음`);return unescapeHtml(found[1])};
@@ -1019,4 +1019,37 @@ test('0.279 제품 링크 주소는 product-<id>.html#products/<id>이고 눌러
   assert.match(products, /document\.title=productTitle\(item\.productName\|\|item\.model\|\|state\.id\)/);
   const homeTitle = products.match(/\?'([^']+)':document\.title;/)[1];
   assert.equal(index.match(/<title>([^<]*)<\/title>/)[1], homeTitle, '첫 화면 제목과 복귀 제목이 같아야 함');
+});
+
+test('0.280: HEXA-01은 매뉴얼 Rev.02 값 기준·로고 없는 평면 그림·작성자 정보를 지운 매뉴얼 사본만 공개하고 소개서 PDF는 공개하지 않는다',()=>{
+  const p=JSON.parse(read('data/products/hexa-01.json'));
+  assert.equal(p.group,'distribution');
+  assert.equal(p.model,'HEXA-01');
+  const spec=name=>p.specifications.find(row=>row.name===name);
+  // 소개서(KV.03)와 값이 다르면 매뉴얼 Rev.02를 따른다(사용자 결정 2026-12-22).
+  assert.equal(spec('HDMI 규격').value,'HDMI 1.3');
+  assert.equal(spec('데이터 전송 속도').value,'2.25');
+  assert.equal(spec('크기(W×D×H)').value,'120×113×38');
+  assert.equal(spec('무게').value,'0.46');
+  assert.equal(spec('동작 온도').value,'10~40');
+  const text=JSON.stringify([p.features,p.specifications,p.io,p.overview]);
+  assert.ok(!/6\.75|3D|HDMI 1\.4|3kg|HS-88M/.test(text),'소개서에만 있거나 오기로 보이는 값은 화면 데이터에 쓰지 않는다');
+  // 딥 스위치: 빨간 몸체, ON이 위, 1·2·3번.
+  assert.equal(p.dipSwitch.count,3);
+  assert.equal(p.dipSwitch.label,'딥 스위치','제목에 "전면"이 자동으로 붙으므로 라벨에는 넣지 않는다');
+  assert.match(read('src/products.js'),/const hzInValue=\/\\d\{2\}\\s\*Hz\/i\.test\(value\)/,'해상도 문구에 주사율을 두 번 붙이지 않는다');
+  assert.equal(p.dipSwitch.color,'red');
+  assert.equal(p.dipSwitch.onUp,true);
+  assert.deepEqual(p.dipSwitch.rows.map(row=>row.n),[1,2,3]);
+  // 단자 지도: 전면 6개·후면 5개, 그림에는 다른 회사 로고(Digital Extender) 글자가 없다.
+  assert.deepEqual(p.portMap.map(map=>map.items.length),[6,5]);
+  assert.ok(!/Digital Extender/i.test(JSON.stringify(p)),'다른 회사 로고 이름은 화면 데이터에 없다');
+  assert.ok(!/Digital Extender/i.test(read('scripts/tools/draw_hexa01_panels.cjs').replace(/^\/\/.*$/gm,'')),'그림 코드에는 로고를 그리지 않는다');
+  for(const image of p.images)assert.ok(fs.existsSync(`output/design/assets/products/${image.file}`),image.file);
+  // 공개 문서: 매뉴얼 한 개만. 소개서(KV.03)는 공개하지 않는다.
+  assert.deepEqual(p.documents.map(doc=>[doc.type,doc.file]),[['Manual','hexa-01-manual.pdf']]);
+  assert.ok(!fs.readdirSync('output/design/assets/docs').some(name=>/hexa/i.test(name)&&name!=='hexa-01-manual.pdf'),'소개서 PDF는 공개 폴더에 없다');
+  const pdf=fs.readFileSync('output/design/assets/docs/hexa-01-manual.pdf').toString('latin1');
+  assert.ok(!/XPuser|CHAMELEON|Microsoft.{0,4}Word|<x:xmpmeta/i.test(pdf),'매뉴얼 사본에는 작성자·제작 프로그램·XMP 정보가 없다');
+  assert.ok(fs.existsSync('output/design/assets/share/hexa-01.jpg'),'공유 미리보기 이미지');
 });
