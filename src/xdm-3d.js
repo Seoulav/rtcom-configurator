@@ -121,25 +121,50 @@ globalThis.Rt3D = (() => {
       }
       frame(start);
     });
+    // Slot coordinates are in metres. Fit across the short axis of each
+    // bank only, never across a fixed plate between two banks.
+    function coverFor(template,layout,slot){
+      const cover=template.clone();
+      const axis=slot.rotation[2]?1:0;
+      const distances=layout.slots.filter(other=>other!==slot&&other.position[1-axis]===slot.position[1-axis])
+        .map(other=>Math.abs(other.position[axis]-slot.position[axis]));
+      const pitch=Math.min(...distances);
+      const family=layout.model.split('-')[0];
+      const width={XDM:.022130024,SPX:.0183,VDM:.0253}[family];
+      // VDM/SPX have solid rails between openings. Preserve round screws
+      // and the supplied scale instead of stretching plates over the rails.
+      const scale=slot.scale||[1,1,1];
+      const span=family==='XDM'?pitch:Math.min(pitch,width*scale[0]+.0009);
+      cover.scale.x*=span/width;
+      // Include the rim around the opening, without crossing adjacent banks.
+      const lengthScale={'XDM-12':.213/.20716,'VDM-16X':.2222/.145};
+      cover.scale.y*=lengthScale[layout.model]??(family==='XDM'?1:scale[1]*1.012);
+      cover.rotation.set(...slot.rotation);
+      cover.position.fromArray(slot.position);
+      return cover;
+    }
     async function apply(placementsNow) {
       if(closed||!spec)return;
       const next=placementsNow;
-      skipMotion=spec.slots.filter(s=>fitted.get(s.id)?.id!==next[s.id]).length>1;
+      skipMotion=spec.slots.filter(s=>fitted.get(s.id)?.id!==(next[s.id]||'BLANK')).length>1;
       for(const slot of spec.slots){
         if(closed)return;
-        const id=next[slot.id]||null, old=fitted.get(slot.id);
+        const id=next[slot.id]||'BLANK', old=fitted.get(slot.id);
         if(old?.id===id)continue;
-        if(old){await slide(old.object,slot,false);if(closed)return;scene.remove(old.object);disposeMark(old.mark);fitted.delete(slot.id)}
-        if(id){
-          const file=spec.cards[id]?.file;
-          if(!file||!slot.allowed.includes(id))throw new Error('슬롯과 카드 모형이 일치하지 않습니다.');
-          const object=(await modelFile(file)).clone();
-          if(closed)return;
-          const mark=legend(slot,id);if(mark)object.add(mark);
-          object.rotation.set(...slot.rotation);scene.add(object);if(ready)await slide(object,slot,true);else object.position.fromArray(slot.position);
-          if(closed)return;
-          fitted.set(slot.id,{id,object,mark});
+        if(old){if(old.id!=='BLANK')await slide(old.object,slot,false);if(closed)return;scene.remove(old.object);disposeMark(old.mark);fitted.delete(slot.id)}
+        const file=spec.cards[id]?.file;
+        if(!file||!slot.allowed.includes(id))throw new Error('슬롯과 카드 모형이 일치하지 않습니다.');
+        const template=await modelFile(file);
+        if(closed)return;
+        if(id==='BLANK'){
+          const object=coverFor(template,spec,slot);
+          scene.add(object);fitted.set(slot.id,{id,object});continue;
         }
+        const object=template.clone();
+        const mark=legend(slot,id);if(mark)object.add(mark);
+        object.rotation.set(...slot.rotation);scene.add(object);if(ready)await slide(object,slot,true);else object.position.fromArray(slot.position);
+        if(closed)return;
+        fitted.set(slot.id,{id,object,mark});
       }
 
       status.textContent='현재 카드 구성을 표시합니다.';progress.hidden=true;draw();
@@ -237,17 +262,14 @@ globalThis.Rt3D = (() => {
     try{
       const frame=await modelFile(variant?.glb||spec.frame);
       if(closed)return {close,sync,get closed(){return closed}};
-      // Product preview only. The configurator renders empty slots and BLANK separately.
+      // Appearance-only frames have no verified openings.
       if(coverLayout){
         const layout=await loadJson(coverLayout);
         if(closed)return {close,sync,get closed(){return closed}};
-        const cover=await modelFile(layout.cards.BLANK.file);
-        if(closed)return {close,sync,get closed(){return closed}};
-        for(const slot of layout.slots){
-          const panelCover=cover.clone();
-          panelCover.position.fromArray(slot.position);
-          panelCover.rotation.set(...slot.rotation);
-          scene.add(panelCover);
+        if(layout.slots.length){
+          const cover=await modelFile(layout.cards.BLANK.file);
+          if(closed)return {close,sync,get closed(){return closed}};
+          for(const slot of layout.slots)scene.add(coverFor(cover,layout,slot));
         }
       }
       scene.add(frame);
