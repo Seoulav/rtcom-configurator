@@ -7,8 +7,10 @@ const spec=JSON.parse(fs.readFileSync(path.join(root,'slots.json'),'utf8'));
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'models/manifest.json'),'utf8'));
 require('../src/catalog.js');
 require('../src/core.js');
-test('XDM-36 3D slots match canonical slot IDs, directions and allowed cards',()=>{
- const state=RtCore.checkState({...RtCore.initial(),family:'XDM',model:'XDM-36'});
+for(const model of ['XDM-12','XDM-20','XDM-36','XDM-72'])test(model+' 3D slots match canonical slot IDs, directions and allowed cards',()=>{
+ const spec=require('../output/design/assets/3d/'+(model==='XDM-36'?'slots.json':'models/slots/'+model.toLowerCase()+'.json'));
+ assert.equal(spec.model,model);
+ const state=RtCore.checkState({...RtCore.initial(),family:'XDM',model});
  assert.deepEqual(spec.slots.map(s=>[s.id,s.dir]),RtCore.slotsFor(state).map(s=>[s.id,s.dir]));
  for(const slot of spec.slots){
   const allowed=RtCatalog.XDM[slot.dir].map(card=>card[0]);

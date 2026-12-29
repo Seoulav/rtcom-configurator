@@ -39,7 +39,35 @@
     const photoZoomButton=item=>zoomPhotos(item).length?'<button type="button" class="rt-pg-btn" data-photo-zoom="" title="제품 사진을 크게 보고 돋보기로 확인합니다">🔍 사진 확대</button>':'';
     let threeManifest=null,threeManifestPromise=null,productViewer=null,productViewerOwner=null,productPending=null,productThreeEpoch=0,productThreeOpening=null,productThreeScript=null;
     const loadThreeManifest=()=>threeManifestPromise||=load('output/design/assets/3d/models/manifest.json').then(data=>(threeManifest=data)).catch(()=>(threeManifest={}));
-    const threeButton=item=>item.group!=='cable'&&threeManifest?.[item.id]?.variants?.length?'<button type="button" class="rt-pg-btn" data-product-3d>3D로 보기</button>':'';
+    function threeButton(label,inline=false){
+      const button=document.createElement('button');
+      button.type='button';button.className='rt-model-link';button.textContent='3D';
+      button.setAttribute('data-product-3d',label);
+      button.setAttribute('aria-label',label+' 3D 보기');
+      if(inline)button.setAttribute('aria-pressed','false');
+      button.onclick=()=>openProductThree(button,inline);
+      return button;
+    }
+    function mountModelLinks(item){
+      if(item.group==='cable')return;
+      const rows=body.querySelectorAll('[data-pg-frame],[data-pg-card]');
+      for(const row of rows){
+        const wrap=document.createElement('div');
+        wrap.className='rt-model-row';
+        row.replaceWith(wrap);
+        wrap.append(row,threeButton(row.dataset.pgFrame||row.dataset.pgCard));
+      }
+      if(rows.length){
+        const blank=threeButton('BLANK');
+        blank.textContent='BLANK · 3D';
+        rows[rows.length-1].parentElement.after(blank);
+      }else if(!body.querySelector('.rt-model-photo')){
+        body.querySelector('.rt-pg-col-mobile-1 h2')?.append(threeButton(item.productName));
+      }
+      body.querySelectorAll('.rt-model-photo').forEach(host=>{
+        host.previousElementSibling.append(threeButton(host.dataset.device,true));
+      });
+    }
     const loadProductThree=()=>productThreeScript||=new Promise((resolve,reject)=>{
       if(globalThis.Rt3D){resolve(Rt3D);return}
       const script=document.createElement('script');script.src='src/xdm-3d.js';
@@ -47,26 +75,47 @@
       script.onerror=()=>reject(new Error('3D 실행 파일을 받지 못했습니다.'));
       document.head.append(script);
     });
-    async function openProductThree(key){
-      const item=currentItem,entry=item&&item.group!=='cable'&&threeManifest?.[item.id];
-      if(!entry||productThreeOpening)return;
-      const variant=entry.variants.find(value=>value.key===key)||entry.variants[0];
-      const epoch=productThreeEpoch;
+    let activeTrigger;
+    async function openProductThree(button,inline){
+      const item=currentItem;
+      if(!item||item.group==='cable')return;
+      const toggle=inline&&activeTrigger===button;
+      const epoch=++productThreeEpoch;
+      productPending?.close();productViewer?.close();
+      productThreeOpening=null;activeTrigger=null;
+      if(toggle)return;
+      activeTrigger=button;
       const opening={};productThreeOpening=opening;
-      const button=body.querySelector('[data-product-3d]');if(button)button.disabled=true;
+      const host=inline?button.parentElement.nextElementSibling:null;
+      const valid=()=>epoch===productThreeEpoch&&currentItem===item&&route().id===item.id&&button.isConnected;
+      button.setAttribute('aria-busy','true');
       try{
+        const manifest=await loadThreeManifest();
+        if(!valid())return;
+        const choices=manifest[item.id]?.variants||[];
+        const label=button.getAttribute('data-product-3d');
+        const variant=choices.length===1?choices[0]:choices.find(v=>label.includes(v.label));
+        if(!variant)throw new Error('해당 모형을 찾을 수 없습니다.');
         const viewer=await loadProductThree();
-        if(epoch!==productThreeEpoch||currentItem!==item||route().id!==item.id)return;
-        productViewer?.close();productViewer=null;productViewerOwner=null;
-        const opened=await viewer.open({model:variant.label,variant:{...variant,slots:undefined},choices:entry.variants,
-          onVariant:newKey=>{productViewer?.close();productViewer=null;openProductThree(newKey)},
-          onMount:handle=>{if(epoch!==productThreeEpoch||currentItem!==item||route().id!==item.id)handle.close();else productPending={opening,close:handle.close}},
-          onClose:()=>{if(productPending?.opening===opening)productPending=null;if(productViewerOwner===opening){productViewer=null;productViewerOwner=null}}});
+        if(!valid())return;
+        const opened=await viewer.open({model:variant.label,variant:{...variant,slots:undefined},host,
+          expand:()=>openProductThree(button,false),
+          onMount:handle=>{
+            if(!valid())return handle.close();
+            productPending={opening,close:handle.close};
+            if(host)button.setAttribute('aria-pressed','true');
+          },
+          onClose:()=>{
+            if(host)button.setAttribute('aria-pressed','false');
+            if(productPending?.opening===opening)productPending=null;
+            if(productViewerOwner===opening){productViewer=null;productViewerOwner=null}
+            if(valid()){activeTrigger=null;button.focus({preventScroll:true})}
+          }});
         if(productPending?.opening===opening)productPending=null;
-        if(opened.closed||epoch!==productThreeEpoch||currentItem!==item||route().id!==item.id){opened.close();return}
+        if(opened.closed||!valid()){opened.close();return}
         productViewer=opened;productViewerOwner=opening;
-      }catch(error){window.alert(error.message+' 기존 제품 화면을 사용해 주세요.')}
-      finally{if(productThreeOpening===opening){productThreeOpening=null;const current=body.querySelector('[data-product-3d]');if(current)current.disabled=false}}
+      }catch(error){if(valid()){activeTrigger=null;window.alert(error.message+' 기존 제품 화면을 사용해 주세요.')}}
+      finally{if(productThreeOpening===opening){productThreeOpening=null;button.removeAttribute('aria-busy')}else if(activeTrigger!==button)button.removeAttribute('aria-busy')}
     }
     // 0.272 링크 공유: 사이트 주소의 # 뒤(#products/…)는 링크 미리보기 수집기에 전달되지 않아 미리보기에 제품이 나오지 않는다.
     // 그래서 제품 이름·설명·사진이 미리보기로 나오는 공유 주소(product-<id>.html, scripts/build-share-pages.cjs)를 복사하게 한다.
@@ -870,7 +919,7 @@
       const sideCap=withFront&&!tall?`<p class="rt-pg-face-cap">${sideLabel} · 포트 연결</p>`:'';
       const ports=`<div class="rt-pg-ports">${[...map.items].sort((a,b)=>a.n-b.n).map(it=>`<div class="rt-pg-port"><b><span class="rt-pg-n">${it.n}</span>${esc(it.label)}</b>${esc(it.desc)}</div>`).join('')}</div>`;
       const note=map.note?`<p class="rt-pg-hint">${esc(map.note)}</p>`:'';
-      return `${seg}${tall?'':frontFigure}${sideCap}${tall?frontFigure+'<div data-pm-face="rear">':''}<div class="rt-pg-panel"><div class="rt-pg-photo-zoom-bar"><button type="button" class="rt-pg-photo-zoom-btn" data-photo-zoom="${esc(photo.file)}" aria-label="이 사진 확대(돋보기)">🔍 확대</button></div><div class="rt-pg-svg-wrap"><svg viewBox="0 0 ${W+X0*2} ${H}" width="100%"${map.displayWidth?` style="display:block;max-width:${map.displayWidth}px;margin:0 auto"`:''} role="img" aria-label="${esc(map.title||'')} 단자 지도">${svgBody}</svg></div></div>${ports}${note}${tall?'</div>':''}`;
+      return `${seg||'<span class="rt-pg-seg"></span>'}<div class="rt-model-photo" data-device="${esc(map.title||item.productName)}"><div class="rt-model-original">${tall?'':frontFigure}${sideCap}${tall?frontFigure+'<div data-pm-face="rear">':''}<div class="rt-pg-panel"><div class="rt-pg-photo-zoom-bar"><button type="button" class="rt-pg-photo-zoom-btn" data-photo-zoom="${esc(photo.file)}" aria-label="이 사진 확대(돋보기)">🔍 확대</button></div><div class="rt-pg-svg-wrap"><svg viewBox="0 0 ${W+X0*2} ${H}" width="100%"${map.displayWidth?` style="display:block;max-width:${map.displayWidth}px;margin:0 auto"`:''} role="img" aria-label="${esc(map.title||'')} 단자 지도">${svgBody}</svg></div></div>${tall?'</div>':''}</div></div>${tall?'<div data-pm-face="rear">':''}${ports}${note}${tall?'</div>':''}`;
     }
     function portCards(item){
       const io=item.io||[];
@@ -1369,7 +1418,7 @@
       belowCards+=controlExampleSection(item);
       // 휴대폰(1000px 이하)에서는 .rt-pg-col이 사라지고 rt-pg-col-mobile-N 순서로만 쌓이므로, sideCard도 순서 클래스가 있어야 05 다음(01~05, 06, 07 기록)으로 나온다(없으면 order:0이라 맨 앞으로 감).
       if(sideCard)sideCard=sideCard.replace('class="rt-pg-card', 'class="rt-pg-card rt-pg-col-mobile-6');
-      return `${headerBlock({icon:PRODUCT_ICON[item.id]||GROUP_ICON[item.group],title:noBreak(item.productName),subtitle:`${esc(subtitleFor(item))} · RTCOM`,back:true,photos:photoZoomButton(item),three:threeButton(item),docs:docButtons(item),official:officialButton(item),share:shareButton(item),diagram:!!photo})}
+      return `${headerBlock({icon:PRODUCT_ICON[item.id]||GROUP_ICON[item.group],title:noBreak(item.productName),subtitle:`${esc(subtitleFor(item))} · RTCOM`,back:true,photos:photoZoomButton(item),docs:docButtons(item),official:officialButton(item),share:shareButton(item),diagram:!!photo})}
       <div class="rt-pg-cols">
         <div class="rt-pg-col">
           <section class="rt-pg-card rt-pg-col-mobile-1"><h2><span class="rt-pg-idx">01</span>한눈에 보기</h2>
@@ -1413,7 +1462,7 @@
       const legendKeys=[...new Set([...inCards,...outCards].map(card=>card[3]))];
       const featureCards=outCards.filter(card=>globalThis.RtCardFeature?.cards?.[card[0]]); // 0.205 02 신호 구성에서 눌러 기능 팝업을 여는 카드(WOS100·HOS100)
       const arch=seriesSignalSvg(item.name||family,inCards,outCards,SIG_COLOR);
-      return `${headerBlock({icon:GROUP_ICON.series,title:noBreak(item.productName),subtitle:`${esc(subtitleFor(item))} · RTCOM`,back:true,photos:photoZoomButton(item),three:threeButton(item),docs:docButtons(item),official:officialButton(item),share:shareButton(item),cta:`${family==='XDM'?'<button type="button" class="rt-pg-btn" data-scroll-to="rt-layout-sim">화면 연출 시뮬레이터</button>':''}${family==='VDM'?'<button type="button" class="rt-pg-btn" data-scroll-to="rt-quad-sim">분할 화면 시뮬레이터</button>':''}${item.controlExample?'<button type="button" class="rt-pg-btn" data-scroll-to="rt-control">AMX 커맨드 예시</button>':''}<a class="rt-pg-btn rt-pg-primary" href="#matrix-configurator" data-configure-family="${esc(family)}">${esc(family)} 구성기에서 구성하기 →</a>`})}
+      return `${headerBlock({icon:GROUP_ICON.series,title:noBreak(item.productName),subtitle:`${esc(subtitleFor(item))} · RTCOM`,back:true,photos:photoZoomButton(item),docs:docButtons(item),official:officialButton(item),share:shareButton(item),cta:`${family==='XDM'?'<button type="button" class="rt-pg-btn" data-scroll-to="rt-layout-sim">화면 연출 시뮬레이터</button>':''}${family==='VDM'?'<button type="button" class="rt-pg-btn" data-scroll-to="rt-quad-sim">분할 화면 시뮬레이터</button>':''}${item.controlExample?'<button type="button" class="rt-pg-btn" data-scroll-to="rt-control">AMX 커맨드 예시</button>':''}<a class="rt-pg-btn rt-pg-primary" href="#matrix-configurator" data-configure-family="${esc(family)}">${esc(family)} 구성기에서 구성하기 →</a>`})}
       <div class="rt-pg-cols">
         <div class="rt-pg-col">
           <section class="rt-pg-card rt-pg-col-mobile-1"><h2><span class="rt-pg-idx">01</span>한눈에 보기</h2><p class="rt-pg-lead">${leadFor(item)}</p>${factsList(facts)}</section>
@@ -1531,12 +1580,13 @@
           const target=index.products.find(product=>(product.aliases||[]).some(name=>name.toLowerCase()===state.id));
           if(target){location.replace(`#products/${target.id}`);return new Promise(()=>{})}
         }
-      }).then(()=>state.id?Promise.all([loadDetail(state.id),loadThreeManifest()]).then(([item])=>{
+      }).then(()=>state.id?loadDetail(state.id).then((item)=>{
         if(route().id!==state.id)return;
         syncProductAddress(state.id);
         document.title=productTitle(item.productName||item.model||state.id);
         currentItem=item;
         body.innerHTML=`<div class="rt-pg-orbs"></div><div class="rt-pg-wrap">${detailView(item)}</div>`;
+        mountModelLinks(item);
         body.querySelector('#rt-pg-title')?.setAttribute('tabindex','-1');
         body.querySelector('#rt-pg-title')?.focus({preventScroll:true});
         window.scrollTo({top:view.offsetTop-8});
@@ -1592,7 +1642,8 @@
       const finish=()=>{if(dialog.open)dialog.close();dialog.remove();opener?.focus?.({preventScroll:true})};
       dialog.addEventListener('click',event=>{if(event.target===dialog||event.target.closest('[data-card-info-close]'))finish()});
       dialog.addEventListener('cancel',event=>{event.preventDefault();finish()});
-      root.appendChild(dialog);
+      dialog.querySelector('.rt-card-modal-foot').prepend(threeButton(id));
+      root.append(dialog);
       if(typeof dialog.showModal==='function'){dialog.showModal();dialog.querySelector('.rt-card-modal-close').focus()}else dialog.setAttribute('open','');
     }
     // 0.151(사용자 요청 2026-09-29 "03 메인프레임에 각 프레임 선택시 팝업이써 정면, 후면이 동시 보이게", "카드랑 같은 방식으로"):
@@ -1637,11 +1688,12 @@
         if(event.target===dialog||event.target.closest('[data-card-info-close]'))finish();
       });
       dialog.addEventListener('cancel',event=>{event.preventDefault();finish()});
-      root.appendChild(dialog);
+      dialog.querySelector('.rt-card-modal-foot').prepend(threeButton(model));
+      root.append(dialog);
       if(typeof dialog.showModal==='function'){dialog.showModal();dialog.querySelector('.rt-card-modal-close').focus()}else dialog.setAttribute('open','');
     }
     body.addEventListener('click',event=>{
-      if(event.target.closest('[data-product-3d]')){openProductThree();return}
+      if(event.target.closest('[data-product-3d]'))return;
       const filterBtn=event.target.closest('[data-product-filter]');
       const pgCard=event.target.closest('[data-pg-card]');
       if(pgCard){openProductCardInfo(pgCard.dataset.pgCard,pgCard.dataset.pgCardDir,pgCard.dataset.pgCardFamily);return}
@@ -1658,7 +1710,7 @@
       if(scrollBtn){const target=body.querySelector(`#${scrollBtn.dataset.scrollTo}`);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.querySelector('select,button,[tabindex]')?.focus({preventScroll:true})}return}
       // 0.55 2U 이상 제품의 정면·후면 버튼: 같은 단자 지도 안에서 정면 사진과 후면 단자 지도를 바꿔 보여준다.
       const sideBtn=event.target.closest('[data-pm-side]');
-      if(sideBtn){const seg=sideBtn.closest('.rt-pg-seg'),scope=seg?.parentElement;if(scope){seg.querySelectorAll('[data-pm-side]').forEach(btn=>{const on=btn===sideBtn;btn.classList.toggle('rt-pg-on',on);btn.setAttribute('aria-pressed',String(on))});scope.querySelectorAll('[data-pm-face]').forEach(el=>{el.hidden=el.dataset.pmFace!==sideBtn.dataset.pmSide})}return}
+      if(sideBtn){sideBtn.closest('.rt-pg-seg')?.querySelector('[aria-pressed=true][data-product-3d]')?.click();const seg=sideBtn.closest('.rt-pg-seg'),scope=seg?.parentElement;if(scope){seg.querySelectorAll('[data-pm-side]').forEach(btn=>{const on=btn===sideBtn;btn.classList.toggle('rt-pg-on',on);btn.setAttribute('aria-pressed',String(on))});scope.querySelectorAll('[data-pm-face]').forEach(el=>{el.hidden=el.dataset.pmFace!==sideBtn.dataset.pmSide})}return}
       const diagramBtn=event.target.closest('[data-open-diagram]');
       if(diagramBtn){const record=body.querySelector('.rt-pg-record');if(record){record.open=true;record.querySelector('#rt-pg-diagram-photo')?.scrollIntoView({behavior:'smooth',block:'start'})}return}
       const photoBtn=event.target.closest('[data-photo-zoom]');
