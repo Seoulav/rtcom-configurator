@@ -13,6 +13,16 @@ const base='http://127.0.0.1:4173/';
    await page.locator('#rt-pg-title').waitFor();
    const labels=await page.locator('[data-product-3d]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-product-3d')));
    if(!manifest[id])assert.equal(labels.length,0,id);
+   else if(['xdm','vdm','spx'].includes(id)){
+    assert.deepEqual(labels,manifest[id].variants.filter(v=>v.kind==='frame').map(v=>v.label),id);
+    for(const row of await page.locator('[data-pg-card]').all()){
+     await row.click();
+     const dialog=page.locator('dialog.rt-card-info-modal[open]');
+     await dialog.waitFor();
+     assert.equal(await dialog.locator('[data-product-3d]').count(),0);
+     await dialog.locator('.rt-card-modal-close').click();
+    }
+   }
    else for(const v of manifest[id].variants)assert.ok(labels.some(l=>l.includes(v.label))||manifest[id].variants.length===1&&labels.length,id+' '+v.label);
    console.log(id,labels.length);
   }

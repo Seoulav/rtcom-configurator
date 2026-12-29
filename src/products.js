@@ -50,18 +50,14 @@
     }
     function mountModelLinks(item){
       if(item.group==='cable')return;
-      const rows=body.querySelectorAll('[data-pg-frame],[data-pg-card]');
+      const rows=body.querySelectorAll('[data-pg-frame]');
       for(const row of rows){
         const wrap=document.createElement('div');
         wrap.className='rt-model-row';
         row.replaceWith(wrap);
-        wrap.append(row,threeButton(row.dataset.pgFrame||row.dataset.pgCard));
+        wrap.append(row,threeButton(row.dataset.pgFrame));
       }
-      if(rows.length){
-        const blank=threeButton('BLANK');
-        blank.textContent='BLANK · 3D';
-        rows[rows.length-1].parentElement.after(blank);
-      }else if(!body.querySelector('.rt-model-photo')){
+      if(!rows.length&&!body.querySelector('.rt-model-photo')){
         body.querySelector('.rt-pg-col-mobile-1 h2')?.append(threeButton(item.productName));
       }
       body.querySelectorAll('.rt-model-photo').forEach(host=>{
@@ -1642,7 +1638,6 @@
       const finish=()=>{if(dialog.open)dialog.close();dialog.remove();opener?.focus?.({preventScroll:true})};
       dialog.addEventListener('click',event=>{if(event.target===dialog||event.target.closest('[data-card-info-close]'))finish()});
       dialog.addEventListener('cancel',event=>{event.preventDefault();finish()});
-      dialog.querySelector('.rt-card-modal-foot').prepend(threeButton(id));
       root.append(dialog);
       if(typeof dialog.showModal==='function'){dialog.showModal();dialog.querySelector('.rt-card-modal-close').focus()}else dialog.setAttribute('open','');
     }
