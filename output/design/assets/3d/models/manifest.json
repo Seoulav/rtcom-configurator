@@ -1,0 +1,91 @@
+{
+  "xdm": {
+    "variants": [
+      {
+        "key": "xdm-36",
+        "label": "XDM-36",
+        "glb": "models/xdm-36-frame.glb",
+        "kind": "frame",
+        "slots": "slots.json"
+      },
+      {
+        "key": "xdm-hi100",
+        "label": "XDM-HI100",
+        "glb": "models/cards/hi100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-his100",
+        "label": "XDM-HIS100",
+        "glb": "models/cards/his100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-dpi100",
+        "label": "XDM-DPI100",
+        "glb": "models/cards/dpi100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-cis100",
+        "label": "XDM-CIS100",
+        "glb": "models/cards/cis100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-fis100",
+        "label": "XDM-FIS100",
+        "glb": "models/cards/fis100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-sis100",
+        "label": "XDM-SIS100",
+        "glb": "models/cards/sis100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-hos100",
+        "label": "XDM-HOS100",
+        "glb": "models/cards/hos100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-dpos100",
+        "label": "XDM-DPOS100",
+        "glb": "models/cards/dpos100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-cos100",
+        "label": "XDM-COS100",
+        "glb": "models/cards/cos100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-fos100",
+        "label": "XDM-FOS100",
+        "glb": "models/cards/fos100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-sos100",
+        "label": "XDM-SOS100",
+        "glb": "models/cards/sos100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "xdm-wos100",
+        "label": "XDM-WOS100",
+        "glb": "models/cards/wos100.glb",
+        "kind": "card"
+      },
+      {
+        "key": "blank",
+        "label": "BLANK",
+        "glb": "models/cards/blank.glb",
+        "kind": "card"
+      }
+    ]
+  }
+}
