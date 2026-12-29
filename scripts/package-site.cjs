@@ -8,6 +8,7 @@ fs.rmSync(output,{recursive:true,force:true});
 fs.mkdirSync(output,{recursive:true});
 const cardAssets=fs.readdirSync('output/design/assets/cards').map(name=>`output/design/assets/cards/${name}`);
 const frameAssets=fs.readdirSync('output/design/assets/frames').map(name=>`output/design/assets/frames/${name}`);
+const threeAssets=(function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{const file=path.join(dir,entry.name);return entry.isDirectory()?walk(file):[file]})})('output/design/assets/3d');
 const extenderAssets=fs.readdirSync('output/design/assets/extenders').map(name=>`output/design/assets/extenders/${name}`);
 // 0.19 공개 제품정보: 목록·상세 JSON과 제품 이미지. 비공개 AV Portal이 이 공개 파일을 읽는다.
 const productData=fs.readdirSync('data/products').filter(name=>name.endsWith('.json')).map(name=>`data/products/${name}`);
@@ -18,7 +19,7 @@ const shareAssets=fs.readdirSync('output/design/assets/share').map(name=>`output
 // 폴더에 있어도 등록되지 않은 PDF와 docs/RTcom_catalogue_2026_46p.pdf(전체 카탈로그 원본)는 배포하지 않는다.
 // 0.97: 제품 상세 카탈로그 버튼은 제품별 발췌본(<id>-catalog.pdf)을 쓰므로, 제품 목록의 "전체 카탈로그" 버튼용 46쪽 공용 파일은 따로 넣는다.
 const productDocs=[...new Set(['rtcom-catalog-2026.pdf',...productData.flatMap(file=>(JSON.parse(fs.readFileSync(file,'utf8')).documents||[]).map(doc=>doc.file).filter(Boolean))])].map(name=>`output/design/assets/docs/${name}`);
-for(const file of ['index.html','src/ai-search.js','src/catalog.js','src/card-specs.js','src/core.js','src/app.js','src/layout-sim.js','src/quad-view.js','src/vdm-wall.js','src/control-example.js','src/products.js','src/svt-tokens.css','src/styles.css','src/vendor/pdfjs/pdf.min.mjs','src/vendor/pdfjs/pdf.worker.min.mjs','src/vendor/pdfjs/LICENSE','fonts/PretendardVariable.woff2','fonts/OFL.txt','output/design/assets/xdm.jpg','output/design/assets/spx.jpg','output/design/assets/vdm.jpg',...cardAssets,...frameAssets,...extenderAssets,...productData,...productAssets,...shareAssets,...productDocs,'docs/evidence/RTCOM_MATRIX_EVIDENCE_AND_GAPS.md']){
+for(const file of ['index.html','src/ai-search.js','src/catalog.js','src/card-specs.js','src/core.js','src/app.js','src/xdm-3d.js','src/layout-sim.js','src/quad-view.js','src/vdm-wall.js','src/control-example.js','src/products.js','src/svt-tokens.css','src/styles.css','src/vendor/pdfjs/pdf.min.mjs','src/vendor/pdfjs/pdf.worker.min.mjs','src/vendor/pdfjs/LICENSE','fonts/PretendardVariable.woff2','fonts/OFL.txt','output/design/assets/xdm.jpg','output/design/assets/spx.jpg','output/design/assets/vdm.jpg',...cardAssets,...frameAssets,...threeAssets,...extenderAssets,...productData,...productAssets,...shareAssets,...productDocs,'docs/evidence/RTCOM_MATRIX_EVIDENCE_AND_GAPS.md']){
  const target=path.join(output,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(file,target);
 }
 // 0.6의 포털 주소(/products, /tools/matrix-configurator)로 들어온 방문자를 구성기 첫 화면으로 보낸다.
