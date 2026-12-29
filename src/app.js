@@ -2,6 +2,20 @@
   (()=>{
     const root=document.getElementById('rtcom-design');
     const main=root.querySelector('.rt-main');
+    // Touch browsers do not always keep :active during a press. Keep the same visual state until release or scrolling.
+    let pressedCard=null,startPoint=null;
+    const clearPressedCard=()=>{pressedCard?.classList.remove('rt-bounce-pressed');pressedCard=null;startPoint=null};
+    root.addEventListener('touchstart',event=>{
+      clearPressedCard();
+      if(event.touches.length!==1)return;
+      const choice=event.target.closest?.('.rt-card-choice');
+      const card=choice?(choice.closest('.rt-card-choice-item')||choice):event.target.closest?.('.rt-pg-gridcard,.rt-cg-row[data-family],.rt-cg-row[data-model],.rt-palette-tile,.rt-rel-card');
+      if(!card||card.classList.contains('rt-card-info-chip-dragging'))return;
+      pressedCard=card;startPoint=[event.touches[0].clientX,event.touches[0].clientY];card.classList.add('rt-bounce-pressed');
+    },{passive:true});
+    root.addEventListener('touchmove',event=>{if(startPoint&&event.touches.length===1&&Math.hypot(event.touches[0].clientX-startPoint[0],event.touches[0].clientY-startPoint[1])>8)clearPressedCard()},{passive:true});
+    window.addEventListener('touchend',clearPressedCard,{passive:true});
+    window.addEventListener('touchcancel',clearPressedCard,{passive:true});
     const nav=root.querySelector('.rt-nav');
     const assets=Object.fromEntries([...root.querySelector('template').content.querySelectorAll('img')].map(x=>[x.dataset.family,x.src]));
     const families=RtCatalog;
