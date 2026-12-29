@@ -2261,3 +2261,26 @@ html{background:#f3f3ef}body{margin:0;padding:24px 16px;font-family:Arial,'Malgu
 #rtcom-design .rt-three-slots>div{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 #rtcom-design .rt-three-slots button{min-width:36px;padding:6px}
 @media(max-width:600px){#rtcom-design .rt-three-panel{inset:6px;padding:10px}#rtcom-design .rt-three-stage{height:43vh;min-height:220px}}
+
+/* 0.283: 큰 선택 카드와 제품 화면 링크에 동일한 호버·눌림 반응을 준다. */
+#rtcom-design :is(.rt-pg-gridcard,.rt-cg-row[data-family],.rt-cg-row[data-model],.rt-card-choice-item,.rt-card-choice-list>.rt-card-choice,.rt-palette-tile,.rt-rel-card){
+  transition:transform .3s cubic-bezier(0,0,.5,1),box-shadow .3s cubic-bezier(0,0,.5,1),border-color .3s;
+}
+#rtcom-design .rt-rel-row{padding:16px;margin:-16px}
+@media (hover:hover) and (pointer:fine){
+  #rtcom-design :is(.rt-pg-gridcard,.rt-cg-row[data-family],.rt-cg-row[data-model],.rt-card-choice-list>.rt-card-choice,.rt-palette-tile:not(.rt-card-info-chip-dragging),.rt-rel-card):hover,
+  #rtcom-design .rt-card-choice-item:has(>.rt-card-choice:hover){transform:scale(1.01);box-shadow:2px 4px 16px rgba(10,34,64,.18)}
+  #rtcom-design .rt-cg-row[aria-pressed=true]:is([data-family],[data-model]):hover{box-shadow:0 0 0 2px #007AFF,2px 4px 16px rgba(10,34,64,.18)}
+}
+#rtcom-design :is(.rt-pg-gridcard,.rt-cg-row[data-family],.rt-cg-row[data-model],.rt-card-choice-list>.rt-card-choice,.rt-palette-tile:not(.rt-card-info-chip-dragging),.rt-rel-card):active,
+#rtcom-design .rt-card-choice-item:has(>.rt-card-choice:active){transform:scale(.99);transition-duration:.1s}
+#rtcom-design :is(.rt-pg-gridcard,.rt-cg-row[data-family],.rt-cg-row[data-model],.rt-card-choice-item,.rt-card-choice-list>.rt-card-choice,.rt-palette-tile,.rt-rel-card).rt-bounce-pressed{transform:scale(.99);transition-duration:.1s}
+#rtcom-design .rt-palette-tile.rt-card-info-chip-dragging{transform:none!important;transition:none!important}
+@media screen and (prefers-color-scheme:dark) and (hover:hover) and (pointer:fine){
+  #rtcom-design :is(.rt-pg-gridcard,.rt-cg-row[data-family],.rt-cg-row[data-model],.rt-card-choice-list>.rt-card-choice,.rt-palette-tile:not(.rt-card-info-chip-dragging),.rt-rel-card):hover,
+  #rtcom-design .rt-card-choice-item:has(>.rt-card-choice:hover){box-shadow:2px 4px 18px rgba(0,0,0,.55)}
+  #rtcom-design .rt-cg-row[aria-pressed=true]:is([data-family],[data-model]):hover{box-shadow:0 0 0 2px #007AFF,2px 4px 18px rgba(0,0,0,.55)}
+}
+@media (prefers-reduced-motion:reduce){
+  #rtcom-design :is(.rt-pg-gridcard,.rt-cg-row[data-family],.rt-cg-row[data-model],.rt-card-choice-item,.rt-card-choice-list>.rt-card-choice,.rt-palette-tile,.rt-rel-card){transform:none!important;transition:box-shadow .2s!important}
+}

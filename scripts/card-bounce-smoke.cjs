@@ -1,0 +1,106 @@
+// Run against node scripts/serve.cjs with CHROMIUM_PATH set to a local Chromium browser.
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const url='http://127.0.0.1:4173/';
+const scale=element=>element.evaluate(node=>new DOMMatrixReadOnly(getComputedStyle(node).transform).a);
+const shadow=element=>element.evaluate(node=>getComputedStyle(node).boxShadow);
+const close=(a,b)=>Math.abs(a-b)<.002;
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  await page.goto(url+'#products',{waitUntil:'networkidle'});
+  const cards=page.locator('.rt-pg-gridcard'),first=cards.first();
+  await first.hover();await page.waitForTimeout(380);
+  assert.ok(close(await scale(first),1.01),'product card hover scale');
+  assert.match(await shadow(first),/rgba\(10, 34, 64, 0\.18\)/);
+  const a=await first.boundingBox(),b=await cards.nth(1).boundingBox();
+  assert.ok(a.x+a.width<b.x,'hover card must not cover its neighbour');
+  await first.evaluate(node=>node.addEventListener('click',event=>{event.preventDefault();event.stopPropagation()},{capture:true}));
+  await page.mouse.down();await page.waitForTimeout(140);
+  assert.ok(close(await scale(first),.99),'mouse press scale');
+  await page.mouse.up();await page.waitForTimeout(380);
+  assert.ok(close(await scale(first),1.01),'release returns to hover');
+  await page.mouse.move(0,0);await page.waitForTimeout(380);
+  assert.ok(close(await scale(first),1),'leaving returns to rest');
+  await page.emulateMedia({colorScheme:'dark'});
+  await first.hover();await page.waitForTimeout(380);
+  assert.match(await shadow(first),/rgba\(0, 0, 0, 0\.55\)/);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.ok(close(await scale(first),1),'reduced motion suppresses scale');
+  const reduced=await first.evaluate(node=>({property:getComputedStyle(node).transitionProperty,duration:getComputedStyle(node).transitionDuration}));
+  assert.equal(reduced.property,'box-shadow');assert.equal(reduced.duration,'0.2s');
+  await page.emulateMedia({colorScheme:'light',reducedMotion:'no-preference'});
+  console.log('PASS product cards, press, dark shadow, reduced motion');
+
+  await page.goto(url+'#matrix-configurator',{waitUntil:'networkidle'});
+  const family=page.locator('[data-family="XDM"]');
+  await page.keyboard.press('Tab');await family.focus();
+  assert.equal(await family.evaluate(node=>node.matches(':focus-visible')),true,'keyboard focus remains visible');
+  assert.equal(await family.evaluate(node=>getComputedStyle(node).outlineWidth),'3px');
+  await family.hover();await page.waitForTimeout(380);
+  assert.ok(close(await scale(family),1.01),'family hover');
+  await family.click();
+  assert.match(await shadow(family),/0px 0px 0px 2px/,'selected ring remains');
+  await page.locator('[data-action="preview-next"]').click();
+  const frame=page.locator('[data-model="XDM-36"]');
+  await frame.hover();await page.waitForTimeout(380);
+  assert.ok(close(await scale(frame),1.01),'frame hover');
+  const related=page.locator('.rt-rel-card').first();
+  if(await related.count()){
+   await related.hover();await page.waitForTimeout(380);
+   assert.ok(close(await scale(related),1.01),'related product link hover');
+   const viewport=await related.evaluate(node=>({x:node.getBoundingClientRect().left,parentX:node.parentElement.getBoundingClientRect().left}));
+   assert.ok(viewport.x>viewport.parentX,'related card stays inside padded scroll area');
+  }
+  await frame.click();await page.locator('[data-action="preview-next"]').click();
+  const tile=page.locator('[data-palette-card="XDM-HIS100"]').first();
+  await tile.hover();await page.waitForTimeout(380);
+  assert.ok(close(await scale(tile),1.01),'card tile hover');
+  const drag=await page.evaluate(()=>{
+   const source=document.querySelector('[data-palette-card="XDM-HIS100"]');
+   const target=document.querySelector('[data-slot="in-1"]');
+   const dataTransfer=new DataTransfer();
+   source.dispatchEvent(new DragEvent('dragstart',{bubbles:true,cancelable:true,dataTransfer}));
+   const during={transform:getComputedStyle(source).transform,duration:getComputedStyle(source).transitionDuration};
+   target.dispatchEvent(new DragEvent('dragover',{bubbles:true,cancelable:true,dataTransfer}));
+   target.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer}));
+   return during;
+  });
+  assert.equal(drag.transform,'none');assert.equal(drag.duration,'0s');
+  assert.ok(await page.locator('[data-slot="in-1"].rt-rack-slot-filled').count(),'drag still mounts card');
+  await page.locator('[data-slot="in-2"]').first().click();
+  const blank=page.locator('.rt-card-choice-list>.rt-card-choice').first();
+  await blank.hover();await page.waitForTimeout(380);
+  assert.ok(close(await scale(blank),1.01),'blank cover choice hover');
+  const choice=page.locator('.rt-card-choice-item').first();
+  await choice.locator('.rt-card-choice').hover();await page.waitForTimeout(380);
+  assert.ok(close(await scale(choice),1.01),'card choice hover');
+  await page.mouse.down();await page.waitForTimeout(140);
+  assert.ok(close(await scale(choice),.99),'card choice press');
+  await page.mouse.move(0,0);await page.mouse.up();
+  console.log('PASS family, frame, related link, card choice and drag');
+  await page.close();
+
+  const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  await touch.goto(url+'#matrix-configurator',{waitUntil:'networkidle'});
+  const touchFamily=touch.locator('[data-family="XDM"]');
+  await touchFamily.evaluate(node=>node.scrollIntoView({block:'center'}));
+  await touch.waitForTimeout(120);
+  const box=await touchFamily.boundingBox(),point={x:box.x+box.width/2,y:box.y+box.height/2};
+  const cdp=await touch.context().newCDPSession(touch);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+  await touch.waitForTimeout(140);
+  assert.ok(close(await scale(touchFamily),.99),'touch press scale');
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await touch.waitForTimeout(380);
+  assert.ok(close(await scale(touch.locator('[data-family="XDM"]')),1),'touch press does not stick enlarged');
+  await touch.emulateMedia({reducedMotion:'reduce'});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+  await touch.waitForTimeout(140);
+  assert.ok(close(await scale(touch.locator('[data-family="XDM"]')),1),'reduced motion suppresses touch scale');
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  console.log('PASS touch release');
+  await touch.close();
+ }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});
