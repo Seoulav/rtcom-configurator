@@ -94,7 +94,7 @@
         if(!variant)throw new Error('해당 모형을 찾을 수 없습니다.');
         const viewer=await loadProductThree();
         if(!valid())return;
-        const opened=await viewer.open({model:variant.label,variant:{...variant,slots:undefined},host,
+        const opened=await viewer.open({model:variant.label,variant:{...variant,slots:undefined},coverLayout:variant.key==='xdm-36'?variant.slots:null,host,
           expand:()=>openProductThree(button,false),
           onMount:handle=>{
             if(!valid())return handle.close();

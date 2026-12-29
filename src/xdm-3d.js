@@ -14,7 +14,7 @@ globalThis.Rt3D = (() => {
     if (!response.ok) throw new Error('3D 슬롯 자료를 받지 못했습니다.');
     return response.json();
   };
-  async function open({model, variant, placements = {}, host, expand, initialSlot, describe, install, onSlot, onClose, onMount, choices = [], onVariant}) {
+  async function open({model, variant, coverLayout, placements = {}, host, expand, initialSlot, describe, install, onSlot, onClose, onMount, choices = [], onVariant}) {
     if (!document.createElement('canvas').getContext('webgl2')) throw new Error('WebGL 2를 사용할 수 없습니다.');
     const [kit, spec] = await Promise.all([loadRuntime(), variant?.slots ? loadJson(variant.slots) : variant ? null : loadJson(model==='XDM-36'?'slots.json':'models/slots/'+model.toLowerCase()+'.json')]);
     const {T, OrbitControls, decode, light, legend} = kit;
@@ -237,6 +237,19 @@ globalThis.Rt3D = (() => {
     try{
       const frame=await modelFile(variant?.glb||spec.frame);
       if(closed)return {close,sync,get closed(){return closed}};
+      // Product preview only. The configurator renders empty slots and BLANK separately.
+      if(coverLayout){
+        const layout=await loadJson(coverLayout);
+        if(closed)return {close,sync,get closed(){return closed}};
+        const cover=await modelFile(layout.cards.BLANK.file);
+        if(closed)return {close,sync,get closed(){return closed}};
+        for(const slot of layout.slots){
+          const panelCover=cover.clone();
+          panelCover.position.fromArray(slot.position);
+          panelCover.rotation.set(...slot.rotation);
+          scene.add(panelCover);
+        }
+      }
       scene.add(frame);
       {
         const box=new T.Box3().setFromObject(frame),size=box.getSize(new T.Vector3());
