@@ -1,0 +1,415 @@
+{
+  "model": "VDM-32X",
+  "unit": "m",
+  "frame": "models/vdm-32x.glb",
+  "withdraw": [
+    0,
+    0,
+    -0.095
+  ],
+  "cards": {
+    "HIS4-U": {
+      "file": "models/cards/vdm-his4-u.glb"
+    },
+    "CIS4-U": {
+      "file": "models/cards/vdm-cis4-u.glb"
+    },
+    "FIS4-U": {
+      "file": "models/cards/vdm-fis4-u.glb"
+    },
+    "SIS4-U": {
+      "file": "models/cards/vdm-sis4-u.glb"
+    },
+    "BLANK": {
+      "file": "models/cards/vdm-blank.glb"
+    },
+    "HOS4-U": {
+      "file": "models/cards/vdm-hos4-u.glb"
+    },
+    "HOS4S-UW": {
+      "file": "models/cards/vdm-hos4s-uw.glb"
+    },
+    "QOS4S-U": {
+      "file": "models/cards/vdm-qos4s-u.glb"
+    },
+    "COS4-U": {
+      "file": "models/cards/vdm-cos4-u.glb"
+    },
+    "FOS4-U": {
+      "file": "models/cards/vdm-fos4-u.glb"
+    },
+    "SOS4": {
+      "file": "models/cards/vdm-sos4.glb"
+    }
+  },
+  "slots": [
+    {
+      "id": "in-1",
+      "label": "입력 슬롯 1",
+      "dir": "input",
+      "position": [
+        0.19253585,
+        0.12469495,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HIS4-U",
+        "CIS4-U",
+        "FIS4-U",
+        "SIS4-U",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-2",
+      "label": "입력 슬롯 2",
+      "dir": "input",
+      "position": [
+        0.15497595,
+        0.12469495,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HIS4-U",
+        "CIS4-U",
+        "FIS4-U",
+        "SIS4-U",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-3",
+      "label": "입력 슬롯 3",
+      "dir": "input",
+      "position": [
+        0.11741605,
+        0.12469495,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HIS4-U",
+        "CIS4-U",
+        "FIS4-U",
+        "SIS4-U",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-4",
+      "label": "입력 슬롯 4",
+      "dir": "input",
+      "position": [
+        0.07985615,
+        0.12469495,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HIS4-U",
+        "CIS4-U",
+        "FIS4-U",
+        "SIS4-U",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-5",
+      "label": "입력 슬롯 5",
+      "dir": "input",
+      "position": [
+        0.19253585,
+        -0.09034235,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HIS4-U",
+        "CIS4-U",
+        "FIS4-U",
+        "SIS4-U",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-6",
+      "label": "입력 슬롯 6",
+      "dir": "input",
+      "position": [
+        0.15497595,
+        -0.09034235,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HIS4-U",
+        "CIS4-U",
+        "FIS4-U",
+        "SIS4-U",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-7",
+      "label": "입력 슬롯 7",
+      "dir": "input",
+      "position": [
+        0.11741605,
+        -0.09034235,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HIS4-U",
+        "CIS4-U",
+        "FIS4-U",
+        "SIS4-U",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-8",
+      "label": "입력 슬롯 8",
+      "dir": "input",
+      "position": [
+        0.07985615,
+        -0.09034235,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HIS4-U",
+        "CIS4-U",
+        "FIS4-U",
+        "SIS4-U",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-1",
+      "label": "출력 슬롯 1",
+      "dir": "output",
+      "position": [
+        -0.08012115,
+        0.12469495,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HOS4-U",
+        "HOS4S-UW",
+        "QOS4S-U",
+        "COS4-U",
+        "FOS4-U",
+        "SOS4",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-2",
+      "label": "출력 슬롯 2",
+      "dir": "output",
+      "position": [
+        -0.11768105,
+        0.12469495,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HOS4-U",
+        "HOS4S-UW",
+        "QOS4S-U",
+        "COS4-U",
+        "FOS4-U",
+        "SOS4",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-3",
+      "label": "출력 슬롯 3",
+      "dir": "output",
+      "position": [
+        -0.15524095,
+        0.12469495,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HOS4-U",
+        "HOS4S-UW",
+        "QOS4S-U",
+        "COS4-U",
+        "FOS4-U",
+        "SOS4",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-4",
+      "label": "출력 슬롯 4",
+      "dir": "output",
+      "position": [
+        -0.19280085,
+        0.12469495,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HOS4-U",
+        "HOS4S-UW",
+        "QOS4S-U",
+        "COS4-U",
+        "FOS4-U",
+        "SOS4",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-5",
+      "label": "출력 슬롯 5",
+      "dir": "output",
+      "position": [
+        -0.08012115,
+        -0.09034235,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HOS4-U",
+        "HOS4S-UW",
+        "QOS4S-U",
+        "COS4-U",
+        "FOS4-U",
+        "SOS4",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-6",
+      "label": "출력 슬롯 6",
+      "dir": "output",
+      "position": [
+        -0.11768105,
+        -0.09034235,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HOS4-U",
+        "HOS4S-UW",
+        "QOS4S-U",
+        "COS4-U",
+        "FOS4-U",
+        "SOS4",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-7",
+      "label": "출력 슬롯 7",
+      "dir": "output",
+      "position": [
+        -0.15524095,
+        -0.09034235,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HOS4-U",
+        "HOS4S-UW",
+        "QOS4S-U",
+        "COS4-U",
+        "FOS4-U",
+        "SOS4",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-8",
+      "label": "출력 슬롯 8",
+      "dir": "output",
+      "position": [
+        -0.19280085,
+        -0.09034235,
+        -0.373
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "HOS4-U",
+        "HOS4S-UW",
+        "QOS4S-U",
+        "COS4-U",
+        "FOS4-U",
+        "SOS4",
+        "BLANK"
+      ]
+    }
+  ]
+}

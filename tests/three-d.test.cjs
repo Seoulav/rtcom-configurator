@@ -15,9 +15,21 @@ test('XDM-36 3D slots match canonical slot IDs, directions and allowed cards',()
   assert.deepEqual(slot.allowed.filter(id=>id!=='BLANK').sort(),allowed.sort(),slot.id);
  }
 });
-test('every registered 3D model exists and only XDM is available now',()=>{
- assert.deepEqual(Object.keys(manifest),['xdm']);
- for(const variant of manifest.xdm.variants) assert.ok(fs.existsSync(path.join(root,variant.glb)),variant.key);
+test('all 30 equipment products and 87 choices have files; cables have no 3D entry',()=>{
+ const products=JSON.parse(fs.readFileSync('data/products/index.json','utf8')).products;
+ const equipment=products.filter(p=>p.group!=='cable').map(p=>p.id).sort();
+ assert.equal(products.length,34);
+ assert.deepEqual(Object.keys(manifest).sort(),equipment);
+ assert.equal(Object.values(manifest).flatMap(p=>p.variants).length,87);
+ assert.equal(fs.readdirSync(path.join(root,'models'),{recursive:true}).filter(name=>name.endsWith('.glb')).length,91);
+ for(const [id,product] of Object.entries(manifest))for(const variant of product.variants){
+  assert.ok(fs.existsSync(path.join(root,variant.glb)),`${id}: ${variant.glb}`);
+  if(variant.slots){
+   const slots=JSON.parse(fs.readFileSync(path.join(root,variant.slots),'utf8'));
+   assert.equal(slots.model,variant.label);
+   for(const card of Object.values(slots.cards||{}))assert.ok(fs.existsSync(path.join(root,card.file)),card.file);
+  }
+ }
  for(const card of Object.values(spec.cards)) assert.ok(fs.existsSync(path.join(root,card.file)),card.file);
 });
 test('3D remains opt-in and publication excludes offline demo',()=>{
@@ -28,4 +40,8 @@ test('3D remains opt-in and publication excludes offline demo',()=>{
  const pkg=fs.readFileSync('scripts/package-site.cjs','utf8');
  assert.match(pkg,/output\/design\/assets\/3d/);
  assert.doesNotMatch(pkg,/demo\/offline\.js/);
+ const products=fs.readFileSync('src/products.js','utf8');
+ assert.match(products,/item\.group!=='cable'/);
+ assert.match(products,/loadThreeManifest/);
+ assert.match(products,/data-product-3d/);
 });

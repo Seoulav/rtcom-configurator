@@ -8,7 +8,8 @@
     const labels=['제품군','프레임 선택','카드 슬롯','전송기','구성 검토','내보내기'];
     const currentSlots=()=>RtCore.slotsFor(state);
     let state=RtCore.initial();
-    let threeViewer=null, threeOpening=false, threeScript=null;
+    let threeViewer=null, threePending=null, threeOpening=false, threeScript=null;
+    window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#products')){threePending?.close();threeViewer?.close()}});
     function loadThreeViewer(){
       if(!threeScript)threeScript=new Promise((resolve,reject)=>{
         const script=document.createElement('script');
@@ -27,11 +28,13 @@
       if(button)button.disabled=true;
       try{
         const viewer=await loadThreeViewer();
-        if(state.model!=='XDM-36'||state.step!==2)return;
+        if(state.model!=='XDM-36'||state.step!==2||location.hash.startsWith('#products'))return;
         const opened=await viewer.open({model:'XDM-36',placements:state.placements,
           onSlot:id=>{state.slot=id;modalSlot=id;modalQtys={};modalExt={};modalExtQty={};render()},
-          onClose:()=>{threeViewer=null}});
-        if(opened.closed||state.model!=='XDM-36'||state.step!==2){opened.close();return}
+          onMount:handle=>{if(location.hash.startsWith('#products'))handle.close();else threePending=handle},
+          onClose:()=>{threePending=null;threeViewer=null}});
+        threePending=null;
+        if(opened.closed||state.model!=='XDM-36'||state.step!==2||location.hash.startsWith('#products')){opened.close();return}
         threeViewer=opened;
         await opened.sync(state.placements);
       }catch(error){window.alert(error.message+' 기존 2D 화면을 사용해 주세요.')}

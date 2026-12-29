@@ -1,0 +1,283 @@
+{
+  "model": "SPX-M24120",
+  "unit": "m",
+  "frame": "models/spx-m24120.glb",
+  "withdraw": [
+    0,
+    0,
+    -0.095
+  ],
+  "cards": {
+    "SPX-HIS8": {
+      "file": "models/cards/spx-his8.glb"
+    },
+    "BLANK": {
+      "file": "models/cards/spx-blank.glb"
+    },
+    "SPX-HOS12": {
+      "file": "models/cards/spx-hos12.glb"
+    },
+    "SPX-COS12": {
+      "file": "models/cards/spx-cos12.glb"
+    }
+  },
+  "slots": [
+    {
+      "id": "in-1",
+      "label": "입력 슬롯 1",
+      "dir": "input",
+      "position": [
+        0.2075025,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HIS8",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-2",
+      "label": "입력 슬롯 2",
+      "dir": "input",
+      "position": [
+        0.1884495,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HIS8",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-3",
+      "label": "입력 슬롯 3",
+      "dir": "input",
+      "position": [
+        0.1693965,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HIS8",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-1",
+      "label": "출력 슬롯 1",
+      "dir": "output",
+      "position": [
+        -0.01755285,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-2",
+      "label": "출력 슬롯 2",
+      "dir": "output",
+      "position": [
+        -0.03645255,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-3",
+      "label": "출력 슬롯 3",
+      "dir": "output",
+      "position": [
+        -0.05535225,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-4",
+      "label": "출력 슬롯 4",
+      "dir": "output",
+      "position": [
+        -0.07425195,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-5",
+      "label": "출력 슬롯 5",
+      "dir": "output",
+      "position": [
+        -0.09315165,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-6",
+      "label": "출력 슬롯 6",
+      "dir": "output",
+      "position": [
+        -0.11205135,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-7",
+      "label": "출력 슬롯 7",
+      "dir": "output",
+      "position": [
+        -0.13095105,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-8",
+      "label": "출력 슬롯 8",
+      "dir": "output",
+      "position": [
+        -0.14985075,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-9",
+      "label": "출력 슬롯 9",
+      "dir": "output",
+      "position": [
+        -0.16875045,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-10",
+      "label": "출력 슬롯 10",
+      "dir": "output",
+      "position": [
+        -0.18765015,
+        0.01005995,
+        -0.4317
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "SPX-HOS12",
+        "SPX-COS12",
+        "BLANK"
+      ]
+    }
+  ]
+}

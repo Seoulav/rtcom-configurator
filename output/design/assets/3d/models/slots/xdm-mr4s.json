@@ -1,0 +1,97 @@
+{
+  "model": "XDM-MR4S",
+  "unit": "m",
+  "frame": "models/xdm-mr4s.glb",
+  "withdraw": [
+    0,
+    0,
+    -0.095
+  ],
+  "cards": {
+    "XDM-CTR100": {
+      "file": "models/cards/xdm-mr4s-ctr100.glb"
+    },
+    "XDM-FT101": {
+      "file": "models/cards/xdm-mr4s-ft101.glb"
+    },
+    "XDM-FR101": {
+      "file": "models/cards/xdm-mr4s-fr101.glb"
+    }
+  },
+  "slots": [
+    {
+      "id": "1",
+      "position": [
+        0.1425,
+        0,
+        -0.136
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-CTR100",
+        "XDM-FT101",
+        "XDM-FR101"
+      ]
+    },
+    {
+      "id": "2",
+      "position": [
+        0.0395,
+        0,
+        -0.136
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-CTR100",
+        "XDM-FT101",
+        "XDM-FR101"
+      ]
+    },
+    {
+      "id": "3",
+      "position": [
+        -0.0635,
+        0,
+        -0.136
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-CTR100",
+        "XDM-FT101",
+        "XDM-FR101"
+      ]
+    },
+    {
+      "id": "4",
+      "position": [
+        -0.1665,
+        0,
+        -0.136
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-CTR100",
+        "XDM-FT101",
+        "XDM-FR101"
+      ]
+    }
+  ],
+  "scope": "drawing-order",
+  "note": "실측 치수 미확인 · 사진 비례 모형, 깊이 임시값"
+}

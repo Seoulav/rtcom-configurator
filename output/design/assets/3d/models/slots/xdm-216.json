@@ -1,0 +1,2645 @@
+{
+  "model": "XDM-216",
+  "unit": "m",
+  "frame": "models/xdm-216.glb",
+  "withdraw": [
+    0,
+    0,
+    -0.095
+  ],
+  "cards": {
+    "XDM-HI100": {
+      "file": "models/cards/hi100.glb"
+    },
+    "XDM-HIS100": {
+      "file": "models/cards/his100.glb"
+    },
+    "XDM-DPI100": {
+      "file": "models/cards/dpi100.glb"
+    },
+    "XDM-CIS100": {
+      "file": "models/cards/cis100.glb"
+    },
+    "XDM-FIS100": {
+      "file": "models/cards/fis100.glb"
+    },
+    "XDM-SIS100": {
+      "file": "models/cards/sis100.glb"
+    },
+    "BLANK": {
+      "file": "models/cards/blank.glb"
+    },
+    "XDM-HOS100": {
+      "file": "models/cards/hos100.glb"
+    },
+    "XDM-DPOS100": {
+      "file": "models/cards/dpos100.glb"
+    },
+    "XDM-COS100": {
+      "file": "models/cards/cos100.glb"
+    },
+    "XDM-FOS100": {
+      "file": "models/cards/fos100.glb"
+    },
+    "XDM-SOS100": {
+      "file": "models/cards/sos100.glb"
+    },
+    "XDM-WOS100": {
+      "file": "models/cards/wos100.glb"
+    }
+  },
+  "slots": [
+    {
+      "id": "in-1",
+      "label": "입력 슬롯 1",
+      "dir": "input",
+      "position": [
+        0.20193,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-2",
+      "label": "입력 슬롯 2",
+      "dir": "input",
+      "position": [
+        0.17979,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-3",
+      "label": "입력 슬롯 3",
+      "dir": "input",
+      "position": [
+        0.15765,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-4",
+      "label": "입력 슬롯 4",
+      "dir": "input",
+      "position": [
+        0.13551,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-5",
+      "label": "입력 슬롯 5",
+      "dir": "input",
+      "position": [
+        0.11337,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-6",
+      "label": "입력 슬롯 6",
+      "dir": "input",
+      "position": [
+        0.09123,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-7",
+      "label": "입력 슬롯 7",
+      "dir": "input",
+      "position": [
+        0.06909,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-8",
+      "label": "입력 슬롯 8",
+      "dir": "input",
+      "position": [
+        0.04695,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-9",
+      "label": "입력 슬롯 9",
+      "dir": "input",
+      "position": [
+        0.02481,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-10",
+      "label": "입력 슬롯 10",
+      "dir": "input",
+      "position": [
+        0.00267,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-11",
+      "label": "입력 슬롯 11",
+      "dir": "input",
+      "position": [
+        -0.01947,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-12",
+      "label": "입력 슬롯 12",
+      "dir": "input",
+      "position": [
+        -0.04161,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-13",
+      "label": "입력 슬롯 13",
+      "dir": "input",
+      "position": [
+        -0.06375,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-14",
+      "label": "입력 슬롯 14",
+      "dir": "input",
+      "position": [
+        -0.08589,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-15",
+      "label": "입력 슬롯 15",
+      "dir": "input",
+      "position": [
+        -0.10803,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-16",
+      "label": "입력 슬롯 16",
+      "dir": "input",
+      "position": [
+        -0.13017,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-17",
+      "label": "입력 슬롯 17",
+      "dir": "input",
+      "position": [
+        -0.15231,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-18",
+      "label": "입력 슬롯 18",
+      "dir": "input",
+      "position": [
+        -0.17445,
+        0.7246,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-19",
+      "label": "입력 슬롯 19",
+      "dir": "input",
+      "position": [
+        0.20193,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-20",
+      "label": "입력 슬롯 20",
+      "dir": "input",
+      "position": [
+        0.17979,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-21",
+      "label": "입력 슬롯 21",
+      "dir": "input",
+      "position": [
+        0.15765,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-22",
+      "label": "입력 슬롯 22",
+      "dir": "input",
+      "position": [
+        0.13551,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-23",
+      "label": "입력 슬롯 23",
+      "dir": "input",
+      "position": [
+        0.11337,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-24",
+      "label": "입력 슬롯 24",
+      "dir": "input",
+      "position": [
+        0.09123,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-25",
+      "label": "입력 슬롯 25",
+      "dir": "input",
+      "position": [
+        0.06909,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-26",
+      "label": "입력 슬롯 26",
+      "dir": "input",
+      "position": [
+        0.04695,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-27",
+      "label": "입력 슬롯 27",
+      "dir": "input",
+      "position": [
+        0.02481,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-28",
+      "label": "입력 슬롯 28",
+      "dir": "input",
+      "position": [
+        0.00267,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-29",
+      "label": "입력 슬롯 29",
+      "dir": "input",
+      "position": [
+        -0.01947,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-30",
+      "label": "입력 슬롯 30",
+      "dir": "input",
+      "position": [
+        -0.04161,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-31",
+      "label": "입력 슬롯 31",
+      "dir": "input",
+      "position": [
+        -0.06375,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-32",
+      "label": "입력 슬롯 32",
+      "dir": "input",
+      "position": [
+        -0.08589,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-33",
+      "label": "입력 슬롯 33",
+      "dir": "input",
+      "position": [
+        -0.10803,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-34",
+      "label": "입력 슬롯 34",
+      "dir": "input",
+      "position": [
+        -0.13017,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-35",
+      "label": "입력 슬롯 35",
+      "dir": "input",
+      "position": [
+        -0.15231,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-36",
+      "label": "입력 슬롯 36",
+      "dir": "input",
+      "position": [
+        -0.17445,
+        0.4996,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-37",
+      "label": "입력 슬롯 37",
+      "dir": "input",
+      "position": [
+        0.20193,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-38",
+      "label": "입력 슬롯 38",
+      "dir": "input",
+      "position": [
+        0.17979,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-39",
+      "label": "입력 슬롯 39",
+      "dir": "input",
+      "position": [
+        0.15765,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-40",
+      "label": "입력 슬롯 40",
+      "dir": "input",
+      "position": [
+        0.13551,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-41",
+      "label": "입력 슬롯 41",
+      "dir": "input",
+      "position": [
+        0.11337,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-42",
+      "label": "입력 슬롯 42",
+      "dir": "input",
+      "position": [
+        0.09123,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-43",
+      "label": "입력 슬롯 43",
+      "dir": "input",
+      "position": [
+        0.06909,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-44",
+      "label": "입력 슬롯 44",
+      "dir": "input",
+      "position": [
+        0.04695,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-45",
+      "label": "입력 슬롯 45",
+      "dir": "input",
+      "position": [
+        0.02481,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-46",
+      "label": "입력 슬롯 46",
+      "dir": "input",
+      "position": [
+        0.00267,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-47",
+      "label": "입력 슬롯 47",
+      "dir": "input",
+      "position": [
+        -0.01947,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-48",
+      "label": "입력 슬롯 48",
+      "dir": "input",
+      "position": [
+        -0.04161,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-49",
+      "label": "입력 슬롯 49",
+      "dir": "input",
+      "position": [
+        -0.06375,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-50",
+      "label": "입력 슬롯 50",
+      "dir": "input",
+      "position": [
+        -0.08589,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-51",
+      "label": "입력 슬롯 51",
+      "dir": "input",
+      "position": [
+        -0.10803,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-52",
+      "label": "입력 슬롯 52",
+      "dir": "input",
+      "position": [
+        -0.13017,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-53",
+      "label": "입력 슬롯 53",
+      "dir": "input",
+      "position": [
+        -0.15231,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "in-54",
+      "label": "입력 슬롯 54",
+      "dir": "input",
+      "position": [
+        -0.17445,
+        0.2746,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HI100",
+        "XDM-HIS100",
+        "XDM-DPI100",
+        "XDM-CIS100",
+        "XDM-FIS100",
+        "XDM-SIS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-1",
+      "label": "출력 슬롯 1",
+      "dir": "output",
+      "position": [
+        0.20193,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-2",
+      "label": "출력 슬롯 2",
+      "dir": "output",
+      "position": [
+        0.17979,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-3",
+      "label": "출력 슬롯 3",
+      "dir": "output",
+      "position": [
+        0.15765,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-4",
+      "label": "출력 슬롯 4",
+      "dir": "output",
+      "position": [
+        0.13551,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-5",
+      "label": "출력 슬롯 5",
+      "dir": "output",
+      "position": [
+        0.11337,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-6",
+      "label": "출력 슬롯 6",
+      "dir": "output",
+      "position": [
+        0.09123,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-7",
+      "label": "출력 슬롯 7",
+      "dir": "output",
+      "position": [
+        0.06909,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-8",
+      "label": "출력 슬롯 8",
+      "dir": "output",
+      "position": [
+        0.04695,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-9",
+      "label": "출력 슬롯 9",
+      "dir": "output",
+      "position": [
+        0.02481,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-10",
+      "label": "출력 슬롯 10",
+      "dir": "output",
+      "position": [
+        0.00267,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-11",
+      "label": "출력 슬롯 11",
+      "dir": "output",
+      "position": [
+        -0.01947,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-12",
+      "label": "출력 슬롯 12",
+      "dir": "output",
+      "position": [
+        -0.04161,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-13",
+      "label": "출력 슬롯 13",
+      "dir": "output",
+      "position": [
+        -0.06375,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-14",
+      "label": "출력 슬롯 14",
+      "dir": "output",
+      "position": [
+        -0.08589,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-15",
+      "label": "출력 슬롯 15",
+      "dir": "output",
+      "position": [
+        -0.10803,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-16",
+      "label": "출력 슬롯 16",
+      "dir": "output",
+      "position": [
+        -0.13017,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-17",
+      "label": "출력 슬롯 17",
+      "dir": "output",
+      "position": [
+        -0.15231,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-18",
+      "label": "출력 슬롯 18",
+      "dir": "output",
+      "position": [
+        -0.17445,
+        -0.0836,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-19",
+      "label": "출력 슬롯 19",
+      "dir": "output",
+      "position": [
+        0.20193,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-20",
+      "label": "출력 슬롯 20",
+      "dir": "output",
+      "position": [
+        0.17979,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-21",
+      "label": "출력 슬롯 21",
+      "dir": "output",
+      "position": [
+        0.15765,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-22",
+      "label": "출력 슬롯 22",
+      "dir": "output",
+      "position": [
+        0.13551,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-23",
+      "label": "출력 슬롯 23",
+      "dir": "output",
+      "position": [
+        0.11337,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-24",
+      "label": "출력 슬롯 24",
+      "dir": "output",
+      "position": [
+        0.09123,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-25",
+      "label": "출력 슬롯 25",
+      "dir": "output",
+      "position": [
+        0.06909,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-26",
+      "label": "출력 슬롯 26",
+      "dir": "output",
+      "position": [
+        0.04695,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-27",
+      "label": "출력 슬롯 27",
+      "dir": "output",
+      "position": [
+        0.02481,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-28",
+      "label": "출력 슬롯 28",
+      "dir": "output",
+      "position": [
+        0.00267,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-29",
+      "label": "출력 슬롯 29",
+      "dir": "output",
+      "position": [
+        -0.01947,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-30",
+      "label": "출력 슬롯 30",
+      "dir": "output",
+      "position": [
+        -0.04161,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-31",
+      "label": "출력 슬롯 31",
+      "dir": "output",
+      "position": [
+        -0.06375,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-32",
+      "label": "출력 슬롯 32",
+      "dir": "output",
+      "position": [
+        -0.08589,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-33",
+      "label": "출력 슬롯 33",
+      "dir": "output",
+      "position": [
+        -0.10803,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-34",
+      "label": "출력 슬롯 34",
+      "dir": "output",
+      "position": [
+        -0.13017,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-35",
+      "label": "출력 슬롯 35",
+      "dir": "output",
+      "position": [
+        -0.15231,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-36",
+      "label": "출력 슬롯 36",
+      "dir": "output",
+      "position": [
+        -0.17445,
+        -0.3086,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-37",
+      "label": "출력 슬롯 37",
+      "dir": "output",
+      "position": [
+        0.20193,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-38",
+      "label": "출력 슬롯 38",
+      "dir": "output",
+      "position": [
+        0.17979,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-39",
+      "label": "출력 슬롯 39",
+      "dir": "output",
+      "position": [
+        0.15765,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-40",
+      "label": "출력 슬롯 40",
+      "dir": "output",
+      "position": [
+        0.13551,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-41",
+      "label": "출력 슬롯 41",
+      "dir": "output",
+      "position": [
+        0.11337,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-42",
+      "label": "출력 슬롯 42",
+      "dir": "output",
+      "position": [
+        0.09123,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-43",
+      "label": "출력 슬롯 43",
+      "dir": "output",
+      "position": [
+        0.06909,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-44",
+      "label": "출력 슬롯 44",
+      "dir": "output",
+      "position": [
+        0.04695,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-45",
+      "label": "출력 슬롯 45",
+      "dir": "output",
+      "position": [
+        0.02481,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-46",
+      "label": "출력 슬롯 46",
+      "dir": "output",
+      "position": [
+        0.00267,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-47",
+      "label": "출력 슬롯 47",
+      "dir": "output",
+      "position": [
+        -0.01947,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-48",
+      "label": "출력 슬롯 48",
+      "dir": "output",
+      "position": [
+        -0.04161,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-49",
+      "label": "출력 슬롯 49",
+      "dir": "output",
+      "position": [
+        -0.06375,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-50",
+      "label": "출력 슬롯 50",
+      "dir": "output",
+      "position": [
+        -0.08589,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-51",
+      "label": "출력 슬롯 51",
+      "dir": "output",
+      "position": [
+        -0.10803,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-52",
+      "label": "출력 슬롯 52",
+      "dir": "output",
+      "position": [
+        -0.13017,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-53",
+      "label": "출력 슬롯 53",
+      "dir": "output",
+      "position": [
+        -0.15231,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    },
+    {
+      "id": "out-54",
+      "label": "출력 슬롯 54",
+      "dir": "output",
+      "position": [
+        -0.17445,
+        -0.5336,
+        -0.39985
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "XDM-HOS100",
+        "XDM-DPOS100",
+        "XDM-COS100",
+        "XDM-FOS100",
+        "XDM-SOS100",
+        "XDM-WOS100",
+        "BLANK"
+      ]
+    }
+  ]
+}

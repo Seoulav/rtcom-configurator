@@ -14,7 +14,7 @@ globalThis.Rt3D = (() => {
     if (!response.ok) throw new Error('3D 슬롯 자료를 받지 못했습니다.');
     return response.json();
   };
-  async function open({model, variant, placements = {}, onSlot, onClose}) {
+  async function open({model, variant, placements = {}, onSlot, onClose, onMount, choices = [], onVariant}) {
     if (!document.createElement('canvas').getContext('webgl2')) throw new Error('WebGL 2를 사용할 수 없습니다.');
     const [kit, spec] = await Promise.all([loadRuntime(), variant?.slots ? loadJson(variant.slots) : model === 'XDM-36' ? loadJson('slots.json') : null]);
     const {T, OrbitControls, decode, light, legend} = kit;
@@ -22,11 +22,25 @@ globalThis.Rt3D = (() => {
     const panel = document.createElement('section');
     panel.className = 'rt-three-panel';
     panel.setAttribute('aria-label', model + ' 3D 보기');
-    panel.innerHTML = '<header><strong></strong><nav><button type="button" data-view="front">앞면</button><button type="button" data-view="back">뒷면</button><button type="button" data-view="reset">처음 위치</button><button type="button" data-three-undo>실행 취소</button><button type="button" data-three-redo>다시 실행</button><button type="button" data-three-close>2D로 돌아가기</button></nav></header><div class="rt-three-stage"></div><p class="rt-three-hint">끌어서 회전 · 휠 또는 두 손가락으로 확대합니다.</p><div class="rt-three-slots" aria-label="3D 슬롯 선택"></div><p class="rt-three-status" role="status">3D 모형을 불러오는 중…</p>';
+    panel.innerHTML = '<header><strong></strong><nav><button type="button" data-view="front">앞면</button><button type="button" data-view="back">뒷면</button><button type="button" data-view="reset">처음 위치</button><button type="button" data-three-undo>실행 취소</button><button type="button" data-three-redo>다시 실행</button><button type="button" data-three-close>2D로 돌아가기</button></nav></header><div class="rt-three-stage"></div><p class="rt-three-hint">끌어서 회전 · 휠 또는 두 손가락으로 확대합니다.</p><div class="rt-three-slots" aria-label="3D 슬롯 선택"></div><p class="rt-three-status" role="status">3D 모형을 불러오는 중…</p><progress class="rt-three-progress" max="100" aria-label="3D 모형 다운로드 진행"></progress>';
     panel.querySelector('strong').textContent = model + ' 3D 보기';
+    if(!spec){panel.querySelector('[data-three-undo]').remove();panel.querySelector('[data-three-redo]').remove();panel.querySelector('[data-three-close]').textContent='제품 화면으로 돌아가기'}
+    if(choices.length>1){
+      const picker=document.createElement('select');picker.className='rt-three-variant';picker.disabled=true;picker.setAttribute('aria-label','3D 모형 선택');
+      for(const kind of ['frame','card','unit']){
+        const items=choices.filter(choice=>choice.kind===kind);
+        if(!items.length)continue;
+        const group=document.createElement('optgroup');group.label=kind==='frame'?'본체':kind==='card'?'카드':'기기';
+        for(const choice of items){const option=document.createElement('option');option.value=choice.key;option.textContent=choice.label;option.selected=choice.key===variant.key;group.append(option)}
+        picker.append(group);
+      }
+      picker.onchange=()=>onVariant?.(picker.value);
+      panel.querySelector('header').append(picker);
+    }
     document.getElementById('rtcom-design').append(panel);
-    const stage = panel.querySelector('.rt-three-stage'), status = panel.querySelector('.rt-three-status');
+    const stage = panel.querySelector('.rt-three-stage'), status = panel.querySelector('.rt-three-status'), progress=panel.querySelector('.rt-three-progress');
     const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .003, 12);
+    let fitWidth=.2413,fitHeight=.1996,fitDepth=.20;
     let renderer, controls;
     try {
       renderer = new T.WebGLRenderer({antialias:true, alpha:true});
@@ -43,7 +57,7 @@ globalThis.Rt3D = (() => {
     function view(id) {
       pose=id;
       const tilt=id==='reset';
-      const dist=.20+Math.max(.2413/camera.aspect,.1996)/Math.tan(Math.PI/12)*(tilt?1.34:1.12);
+      const dist=fitDepth+Math.max(fitWidth/camera.aspect,fitHeight)/Math.tan(Math.PI/12)*(tilt?1.34:1.12);
       const axis=new T.Vector3(tilt?.26:0,tilt?.16:0,id==='front'?1:-1).normalize();
       camera.position.copy(controls.target).addScaledVector(axis,dist); controls.update();
       panel.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===id)));
@@ -55,7 +69,13 @@ globalThis.Rt3D = (() => {
       if(!cache.has(file))cache.set(file,(async()=>{
         const response=await fetch(base+file);
         if(!response.ok)throw new Error('3D 모형 파일을 받지 못했습니다.');
-        return decode(await response.arrayBuffer());
+        progress.hidden=false;progress.removeAttribute('value');status.textContent='3D 모형을 불러오는 중…';
+        const total=Number(response.headers.get('content-length'))||0;
+        if(!response.body||!total)return decode(await response.arrayBuffer());
+        const reader=response.body.getReader(),chunks=[];let received=0;
+        while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);received+=value.byteLength;if(!closed){progress.value=Math.min(100,received/total*100);status.textContent=`3D 모형을 불러오는 중… ${Math.min(100,Math.round(received/total*100))}%`}}
+        const bytes=new Uint8Array(received);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength}
+        return decode(bytes.buffer);
       })());
       return cache.get(file);
     };
@@ -91,7 +111,7 @@ globalThis.Rt3D = (() => {
         }
       }
       panel.querySelectorAll('[data-three-slot]').forEach(button=>button.setAttribute('aria-label',button.dataset.label+' · '+(next[button.dataset.threeSlot]||'비어 있음')));
-      status.textContent='현재 카드 구성을 표시합니다.';draw();
+      status.textContent='현재 카드 구성을 표시합니다.';progress.hidden=true;draw();
     }
     function sync(placementsNow){
       const snapshot={...placementsNow};
@@ -125,14 +145,29 @@ globalThis.Rt3D = (() => {
       renderer.dispose();renderer.forceContextLoss?.();panel.remove();onClose?.();
     }
     panel.querySelector('[data-three-close]').onclick=close;
-    panel.querySelector('[data-three-undo]').onclick=()=>document.querySelector('#rtcom-design [data-tool="undo"]')?.click();
-    panel.querySelector('[data-three-redo]').onclick=()=>document.querySelector('#rtcom-design [data-tool="redo"]')?.click();
+    if(spec){panel.querySelector('[data-three-undo]').onclick=()=>document.querySelector('#rtcom-design [data-tool="undo"]')?.click();
+    panel.querySelector('[data-three-redo]').onclick=()=>document.querySelector('#rtcom-design [data-tool="redo"]')?.click()}
     panel.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>view(button.dataset.view));
     renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();close()});
+    onMount?.({close});
+    if(closed)return {close,sync,get closed(){return closed}};
     try{
-      scene.add(await modelFile(variant?.glb||spec.frame));
+      const frame=await modelFile(variant?.glb||spec.frame);
       if(closed)return {close,sync,get closed(){return closed}};
-      resize();if(spec)await sync(placements);else status.textContent='모형을 표시합니다.';
+      scene.add(frame);
+      if(variant){
+        const box=new T.Box3().setFromObject(frame),size=box.getSize(new T.Vector3());
+        if(!box.isEmpty()){
+          controls.target.copy(box.getCenter(new T.Vector3()));
+          fitWidth=Math.max(size.x/2,.008);fitHeight=Math.max(size.y/2,.008);fitDepth=Math.max(size.z/2,.008);
+          controls.minDistance=Math.max(.01,Math.min(size.x,size.y,size.z)/3);
+          controls.maxDistance=Math.max(2,size.length()*10);
+          camera.far=Math.max(12,size.length()*20);camera.updateProjectionMatrix();
+        }
+      }
+      if(variant?.notice){const note=document.createElement('p');note.className='rt-three-notice';note.textContent=variant.notice;stage.after(note)}
+      resize();if(spec)await sync(placements);else {status.textContent='모형을 표시합니다.';progress.hidden=true}
+      panel.querySelector('.rt-three-variant')?.removeAttribute('disabled');
       return {close,sync,get closed(){return closed}};
     }catch(error){close();throw error}
   }

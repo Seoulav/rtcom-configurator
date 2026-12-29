@@ -1,0 +1,14 @@
+{
+  "model": "VDM-288X",
+  "unit": "m",
+  "frame": "models/vdm-288x.glb",
+  "withdraw": [
+    0,
+    0,
+    -0.095
+  ],
+  "cards": {},
+  "slots": [],
+  "scope": "appearance-only",
+  "note": "외형 미확인 · 주문형, 입출력 각 72칸의 실제 배열과 슬롯 ID 미확인"
+}
