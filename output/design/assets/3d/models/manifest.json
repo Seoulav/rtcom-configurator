@@ -1,12 +1,637 @@
 {
+  "ct101-u-cr101-u": {
+    "variants": [
+      {
+        "key": "cr101-u",
+        "label": "CR101-U",
+        "glb": "models/cr101-u.glb",
+        "kind": "unit"
+      },
+      {
+        "key": "ct101-u",
+        "label": "CT101-U",
+        "glb": "models/ct101-u.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "ct103-u-h-cr103-u": {
+    "variants": [
+      {
+        "key": "cr103-u",
+        "label": "CR103-U",
+        "glb": "models/cr103-u.glb",
+        "kind": "unit",
+        "notice": "뒷면 자료 없음 · 매뉴얼에 표시된 DC 및 전송 단자 위치 미확인, 덮개 장착 기준"
+      },
+      {
+        "key": "ct103-u-h",
+        "label": "CT103-U-H",
+        "glb": "models/ct103-u-h.glb",
+        "kind": "unit",
+        "notice": "뒷면 자료 없음 · 매뉴얼에 표시된 DC 및 전송 단자 위치 미확인, 덮개 장착 기준"
+      }
+    ]
+  },
+  "ct104-u-cr104-u": {
+    "variants": [
+      {
+        "key": "cr-104-u",
+        "label": "CR104-U",
+        "glb": "models/cr-104-u.glb",
+        "kind": "unit"
+      },
+      {
+        "key": "ct-104-u",
+        "label": "CT104-U",
+        "glb": "models/ct-104-u.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "ft101-u-fr101-u": {
+    "variants": [
+      {
+        "key": "fr101-u",
+        "label": "FR101-U",
+        "glb": "models/fr101-u.glb",
+        "kind": "unit"
+      },
+      {
+        "key": "ft101-u",
+        "label": "FT101-U",
+        "glb": "models/ft101-u.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "ft103-u-h-fr103-u": {
+    "variants": [
+      {
+        "key": "fr103-u",
+        "label": "FR103-U",
+        "glb": "models/fr103-u.glb",
+        "kind": "unit",
+        "notice": "뒷면 자료 없음 · 매뉴얼에 표시된 DC 및 전송 단자 위치 미확인, 덮개 장착 기준"
+      },
+      {
+        "key": "ft103-u-h",
+        "label": "FT103-U-H",
+        "glb": "models/ft103-u-h.glb",
+        "kind": "unit",
+        "notice": "뒷면 자료 없음 · 매뉴얼에 표시된 DC 및 전송 단자 위치 미확인, 덮개 장착 기준"
+      }
+    ]
+  },
+  "hd-104u": {
+    "variants": [
+      {
+        "key": "hd-14u",
+        "label": "HD-104U",
+        "glb": "models/hd-14u.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "hd-108u": {
+    "variants": [
+      {
+        "key": "hd-18u",
+        "label": "HD-108U",
+        "glb": "models/hd-18u.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "hd-13u": {
+    "variants": [
+      {
+        "key": "hd-13u",
+        "label": "HD-13U",
+        "glb": "models/hd-13u.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "hd-210u": {
+    "variants": [
+      {
+        "key": "hd-210u",
+        "label": "HD-210U",
+        "glb": "models/hd-210u.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "hd-d102u-rack": {
+    "variants": [
+      {
+        "key": "hd-d102u-rack",
+        "label": "HD-D102U Rack마운트",
+        "glb": "models/hd-d102u-rack.glb",
+        "kind": "frame",
+        "slots": "models/slots/hd-d102u-rack.json",
+        "notice": "뒷면 자료 없음 · 정면 도안 기준"
+      }
+    ]
+  },
+  "hd-d102u": {
+    "variants": [
+      {
+        "key": "hd-d102u",
+        "label": "HD-D102U",
+        "glb": "models/hd-d102u.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "hds-21u": {
+    "variants": [
+      {
+        "key": "hds-21u",
+        "label": "HDS-21U",
+        "glb": "models/hds-21u.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "hds-42mu": {
+    "variants": [
+      {
+        "key": "hds-42mu",
+        "label": "HDS-42MU",
+        "glb": "models/hds-42mu.glb",
+        "kind": "unit",
+        "notice": "자료별 깊이 차이 · 기존 형상 기준"
+      }
+    ]
+  },
+  "hexa-01": {
+    "variants": [
+      {
+        "key": "hexa-01",
+        "label": "HEXA-01",
+        "glb": "models/hexa-01.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "mr-4s": {
+    "variants": [
+      {
+        "key": "mr-4s",
+        "label": "MR-4S",
+        "glb": "models/mr-4s.glb",
+        "kind": "unit",
+        "notice": "자료별 치수 차이 · 기존 형상 기준"
+      }
+    ]
+  },
+  "obhd-2c": {
+    "variants": [
+      {
+        "key": "obhd-2c-rx",
+        "label": "OBHD-2C RX",
+        "glb": "models/obhd-2c-rx.glb",
+        "kind": "unit"
+      },
+      {
+        "key": "obhd-2c-tx",
+        "label": "OBHD-2C TX",
+        "glb": "models/obhd-2c-tx.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "obux-1c": {
+    "variants": [
+      {
+        "key": "obux-1c-rx",
+        "label": "OBUX-1C RX",
+        "glb": "models/obux-1c-rx.glb",
+        "kind": "unit"
+      },
+      {
+        "key": "obux-1c-tx",
+        "label": "OBUX-1C TX",
+        "glb": "models/obux-1c-tx.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "qms-44ux": {
+    "variants": [
+      {
+        "key": "qms-44ux",
+        "label": "QMS-44UX",
+        "glb": "models/qms-44ux.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "qms-88ux": {
+    "variants": [
+      {
+        "key": "qms-88ux",
+        "label": "QMS-88UX",
+        "glb": "models/qms-88ux.glb",
+        "kind": "unit",
+        "notice": "랙 귀를 뺀 446 mm 상태 기준"
+      }
+    ]
+  },
+  "spx-r6": {
+    "variants": [
+      {
+        "key": "spx-r6",
+        "label": "SPX-R6",
+        "glb": "models/spx-r6.glb",
+        "kind": "frame",
+        "slots": "models/slots/spx-r6.json",
+        "notice": "구성기 도안 기준 · 실물 사진 미확인"
+      }
+    ]
+  },
+  "spx-rx-tx": {
+    "variants": [
+      {
+        "key": "spx-rx",
+        "label": "SPX-RX",
+        "glb": "models/spx-rx.glb",
+        "kind": "unit",
+        "notice": "사진 기준 단자 면이 짧은 변"
+      },
+      {
+        "key": "spx-tx",
+        "label": "SPX-TX",
+        "glb": "models/spx-tx.glb",
+        "kind": "unit",
+        "notice": "사진 기준 단자 면이 짧은 변"
+      }
+    ]
+  },
+  "spx": {
+    "variants": [
+      {
+        "key": "spx-m810",
+        "label": "SPX-M810",
+        "glb": "models/spx-m810.glb",
+        "kind": "frame",
+        "slots": "models/slots/spx-m810.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "spx-m1620",
+        "label": "SPX-M1620",
+        "glb": "models/spx-m1620.glb",
+        "kind": "frame",
+        "slots": "models/slots/spx-m1620.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "spx-m3236",
+        "label": "SPX-M3236",
+        "glb": "models/spx-m3236.glb",
+        "kind": "frame",
+        "slots": "models/slots/spx-m3236.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "spx-m2472",
+        "label": "SPX-M2472",
+        "glb": "models/spx-m2472.glb",
+        "kind": "frame",
+        "slots": "models/slots/spx-m2472.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "spx-m24120",
+        "label": "SPX-M24120",
+        "glb": "models/spx-m24120.glb",
+        "kind": "frame",
+        "slots": "models/slots/spx-m24120.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "spx-his8",
+        "label": "SPX-HIS8",
+        "glb": "models/cards/spx-his8.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "spx-hos10",
+        "label": "SPX-HOS10",
+        "glb": "models/cards/spx-hos10.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "spx-hos12",
+        "label": "SPX-HOS12",
+        "glb": "models/cards/spx-hos12.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "spx-cos12",
+        "label": "SPX-COS12",
+        "glb": "models/cards/spx-cos12.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "spx-blank",
+        "label": "BLANK",
+        "glb": "models/cards/spx-blank.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 나사 포함 외판 기준"
+      }
+    ]
+  },
+  "vdm": {
+    "variants": [
+      {
+        "key": "vdm-8x",
+        "label": "VDM-8X",
+        "glb": "models/vdm-8x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-8x.json"
+      },
+      {
+        "key": "vdm-16x",
+        "label": "VDM-16X",
+        "glb": "models/vdm-16x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-16x.json"
+      },
+      {
+        "key": "vdm-32x",
+        "label": "VDM-32X",
+        "glb": "models/vdm-32x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-32x.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "vdm-48x",
+        "label": "VDM-48X",
+        "glb": "models/vdm-48x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-48x.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "vdm-64x",
+        "label": "VDM-64X",
+        "glb": "models/vdm-64x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-64x.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "vdm-80x",
+        "label": "VDM-80X",
+        "glb": "models/vdm-80x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-80x.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "vdm-128x",
+        "label": "VDM-128X",
+        "glb": "models/vdm-128x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-128x.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "vdm-180x",
+        "label": "VDM-180X",
+        "glb": "models/vdm-180x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-180x.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "vdm-256x",
+        "label": "VDM-256X",
+        "glb": "models/vdm-256x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-256x.json",
+        "notice": "구성기 앞뒤 그림 기준 · 빈 슬롯과 손잡이 깊이 추정"
+      },
+      {
+        "key": "vdm-288x",
+        "label": "VDM-288X",
+        "glb": "models/vdm-288x.glb",
+        "kind": "frame",
+        "slots": "models/slots/vdm-288x.json",
+        "notice": "외형 미확인 · 주문형, 입출력 각 72칸의 실제 배열과 슬롯 ID 미확인"
+      },
+      {
+        "key": "vdm-his4-u",
+        "label": "HIS4-U",
+        "glb": "models/cards/vdm-his4-u.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-cis4-u",
+        "label": "CIS4-U",
+        "glb": "models/cards/vdm-cis4-u.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-fis4-u",
+        "label": "FIS4-U",
+        "glb": "models/cards/vdm-fis4-u.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-sis4-u",
+        "label": "SIS4-U",
+        "glb": "models/cards/vdm-sis4-u.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-hos4-u",
+        "label": "HOS4-U",
+        "glb": "models/cards/vdm-hos4-u.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-hos4s-uw",
+        "label": "HOS4S-UW",
+        "glb": "models/cards/vdm-hos4s-uw.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-qos4s-u",
+        "label": "QOS4S-U",
+        "glb": "models/cards/vdm-qos4s-u.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-cos4-u",
+        "label": "COS4-U",
+        "glb": "models/cards/vdm-cos4-u.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-fos4-u",
+        "label": "FOS4-U",
+        "glb": "models/cards/vdm-fos4-u.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-sos4",
+        "label": "SOS4",
+        "glb": "models/cards/vdm-sos4.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 단자 돌출 포함 외판 기준"
+      },
+      {
+        "key": "vdm-blank",
+        "label": "BLANK",
+        "glb": "models/cards/vdm-blank.glb",
+        "kind": "card",
+        "notice": "뒷면 자료 없음 · 판 크기 추정, 깊이는 나사 포함 외판 기준"
+      }
+    ]
+  },
+  "xdm-ct103-cr103": {
+    "variants": [
+      {
+        "key": "xdm-cr103",
+        "label": "XDM-CR103",
+        "glb": "models/xdm-cr103.glb",
+        "kind": "unit",
+        "notice": "매립부 내부 형상 미확인"
+      },
+      {
+        "key": "xdm-ct103",
+        "label": "XDM-CT103",
+        "glb": "models/xdm-ct103.glb",
+        "kind": "unit",
+        "notice": "매립부 내부 형상 미확인"
+      }
+    ]
+  },
+  "xdm-ctr100-pse": {
+    "variants": [
+      {
+        "key": "xdm-ctr100-pse",
+        "label": "XDM-CTR100 PSE",
+        "glb": "models/xdm-ctr100-pse.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "xdm-ctr100": {
+    "variants": [
+      {
+        "key": "xdm-ctr100",
+        "label": "XDM-CTR100",
+        "glb": "models/xdm-ctr100.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "xdm-ft101-fr101": {
+    "variants": [
+      {
+        "key": "xdm-fr101",
+        "label": "XDM-FR101",
+        "glb": "models/xdm-fr101.glb",
+        "kind": "unit",
+        "notice": "앞면 사진 미확인"
+      },
+      {
+        "key": "xdm-ft101",
+        "label": "XDM-FT101",
+        "glb": "models/xdm-ft101.glb",
+        "kind": "unit"
+      }
+    ]
+  },
+  "xdm-mr4s": {
+    "variants": [
+      {
+        "key": "xdm-mr4s",
+        "label": "XDM-MR4S",
+        "glb": "models/xdm-mr4s.glb",
+        "kind": "frame",
+        "slots": "models/slots/xdm-mr4s.json",
+        "notice": "실측 치수 미확인 · 사진 비례 모형, 깊이 임시값"
+      }
+    ]
+  },
+  "xdm-psu": {
+    "variants": [
+      {
+        "key": "xdm-psu",
+        "label": "XDM-PSU",
+        "glb": "models/xdm-psu.glb",
+        "kind": "unit",
+        "notice": "16채널 모듈 구성 예시 · POH 8장, PHX 8장"
+      }
+    ]
+  },
   "xdm": {
     "variants": [
+      {
+        "key": "xdm-12",
+        "label": "XDM-12",
+        "glb": "models/xdm-12.glb",
+        "kind": "frame",
+        "slots": "models/slots/xdm-12.json"
+      },
+      {
+        "key": "xdm-20",
+        "label": "XDM-20",
+        "glb": "models/xdm-20.glb",
+        "kind": "frame",
+        "slots": "models/slots/xdm-20.json"
+      },
       {
         "key": "xdm-36",
         "label": "XDM-36",
         "glb": "models/xdm-36-frame.glb",
         "kind": "frame",
         "slots": "slots.json"
+      },
+      {
+        "key": "xdm-72",
+        "label": "XDM-72",
+        "glb": "models/xdm-72.glb",
+        "kind": "frame",
+        "slots": "models/slots/xdm-72.json",
+        "notice": "Dante 옵션 장착 예시"
+      },
+      {
+        "key": "xdm-144",
+        "label": "XDM-144",
+        "glb": "models/xdm-144.glb",
+        "kind": "frame",
+        "slots": "models/slots/xdm-144.json",
+        "notice": "Dante 옵션 장착 예시"
+      },
+      {
+        "key": "xdm-216",
+        "label": "XDM-216",
+        "glb": "models/xdm-216.glb",
+        "kind": "frame",
+        "slots": "models/slots/xdm-216.json",
+        "notice": "뒷면 자료 없음 · 구성기 후면 예시 기반 추정 배치"
       },
       {
         "key": "xdm-hi100",

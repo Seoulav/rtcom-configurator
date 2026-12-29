@@ -1,0 +1,124 @@
+{
+  "model": "SPX-R6",
+  "unit": "m",
+  "frame": "models/spx-r6.glb",
+  "withdraw": [
+    0,
+    0,
+    -0.095
+  ],
+  "cards": {
+    "TX": {
+      "file": "models/cards/spx-r6-module.glb"
+    },
+    "RX": {
+      "file": "models/cards/spx-r6-module.glb"
+    }
+  },
+  "slots": [
+    {
+      "id": "1",
+      "position": [
+        0.1555,
+        0,
+        -0.17
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "TX",
+        "RX"
+      ]
+    },
+    {
+      "id": "2",
+      "position": [
+        0.0875,
+        0,
+        -0.17
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "TX",
+        "RX"
+      ]
+    },
+    {
+      "id": "3",
+      "position": [
+        0.0195,
+        0,
+        -0.17
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "TX",
+        "RX"
+      ]
+    },
+    {
+      "id": "4",
+      "position": [
+        -0.0485,
+        0,
+        -0.17
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "TX",
+        "RX"
+      ]
+    },
+    {
+      "id": "5",
+      "position": [
+        -0.1165,
+        0,
+        -0.17
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "TX",
+        "RX"
+      ]
+    },
+    {
+      "id": "6",
+      "position": [
+        -0.1845,
+        0,
+        -0.17
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "allowed": [
+        "TX",
+        "RX"
+      ]
+    }
+  ],
+  "scope": "drawing-order",
+  "note": "구성기 도안 기준 · 실물 사진 미확인"
+}
