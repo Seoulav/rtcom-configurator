@@ -280,6 +280,8 @@ globalThis.Rt3D = (() => {
           fitWidth=Math.max(size.x/2,.008);fitHeight=Math.max(size.y/2,.008);fitDepth=Math.max(size.z/2,.008);
           controls.minDistance=Math.max(.01,Math.min(size.x,size.y,size.z)/3);
           controls.maxDistance=Math.max(2,size.length()*10);
+          // Keep the thin cover face distinct from its backing at full-frame distance.
+          if(coverLayout&&model==='XDM-216')camera.near=.03;
           camera.far=Math.max(12,size.length()*20);camera.updateProjectionMatrix();
         }
       }
