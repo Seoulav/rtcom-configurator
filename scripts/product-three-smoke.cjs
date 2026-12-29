@@ -33,7 +33,7 @@ const base='http://127.0.0.1:4173/';
    await page.goto(base+'#products/'+id,{waitUntil:'networkidle'});
    assert.deepEqual(requests,[],id+' must not download GLB before click');
    const buttons=page.locator('[data-product-3d]');
-   const count=Math.min(2,await buttons.count());
+   const count=id==='xdm'?3:Math.min(2,await buttons.count());
    for(let i=0;i<count;i++){
     const button=buttons.nth(i),label=await button.getAttribute('data-product-3d');
     const selected=manifest[id].variants.find(v=>label.includes(v.label))||manifest[id].variants[0];
@@ -42,7 +42,10 @@ const base='http://127.0.0.1:4173/';
     await button.press('Enter');
     await page.locator('.rt-three-status').getByText('모형을 표시합니다.').waitFor({timeout:15000});
     assert.equal(await page.locator('.rt-three-panel').count(),1);
-    assert.equal(requests.at(-1),selected.glb.split('/').pop());
+    if(selected.key==='xdm-36'){
+      assert.deepEqual(requests.slice(i),['xdm-36-frame.glb','blank.glb']);
+      assert.equal(await page.locator('[data-three-slot]').count(),0);
+    }else assert.equal(requests.at(-1),selected.glb.split('/').pop());
     if(selected.notice)assert.equal(await page.locator('.rt-three-notice').textContent(),selected.notice);
     if(inline){
       assert.equal(await button.evaluate(b=>b.parentElement.nextElementSibling.offsetHeight),h);
