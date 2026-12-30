@@ -34,18 +34,26 @@
       });
       return threeScript;
     }
-    root.addEventListener('click',event=>{if(event.target.closest('[data-open-3d]'))openThreeViewer()});
     const threeFrames=['XDM-12','XDM-20','XDM-36','XDM-72'];
-    async function openThreeViewer(){
-      const model=state.model;
-      if(threeViewer||threeOpening||state.family!=='XDM'||!threeFrames.includes(model))return;
+    const frameButton=model=>`<button type="button" class="rt-model-link" data-open-3d="${esc(model)}" aria-label="${esc(model)} 3D로 보기">3D로 보기</button>`;
+    root.addEventListener('click',event=>{
+      const button=event.target.closest('[data-open-3d]');
+      if(button)openThreeViewer(button);
+    });
+    async function openThreeViewer(button){
+      if(threeViewer||threeOpening)return;
+      const model=button.getAttribute('data-open-3d'),step=state.step;
+      const editable=step===2&&threeFrames.includes(model);
+      const valid=()=>state.step===step&&!location.hash.startsWith('#products')&&
+        model===(state.model||families[state.family]?.models[0]);
       threeOpening=true;
-      const button=main.querySelector('[data-open-3d]');
-      if(button)button.disabled=true;
+      button.disabled=true;
       try{
         const viewer=await loadThreeViewer();
-        if(state.model!==model||state.step!==2||location.hash.startsWith('#products'))return;
-        const opened=await viewer.open({model,placements:state.placements,initialSlot:state.slot,
+        if(!valid())return;
+        const opened=await viewer.open({model,frameFamily:editable?null:state.family,
+          expectedSlots:step===2?currentSlots():null,
+          placements:step===2?state.placements:{},initialSlot:state.slot,
           onSlot:id=>{state.slot=id},
           describe:id=>card(id)?.[1]||'블랭크 커버',
           install:(slot,id)=>{
@@ -54,16 +62,16 @@
             }else if(id)placeFromPalette(slot,id);
             else removeSlotCard(slot);
           },
-          onMount:handle=>{if(location.hash.startsWith('#products'))handle.close();else threePending=handle},
+          onMount:handle=>{if(!valid())handle.close();else threePending=handle},
           onClose:()=>{
             threePending=null;threeViewer=null;
             const trigger=main.querySelector('[data-open-3d]');
             if(trigger&&!location.hash.startsWith('#products')){trigger.disabled=false;trigger.focus({preventScroll:true})}
           }});
         threePending=null;
-        if(opened.closed||state.model!==model||state.step!==2||location.hash.startsWith('#products')){opened.close();return}
-        threeViewer=opened;opened.model=model;
-        await opened.sync(state.placements);
+        if(opened.closed||!valid()){opened.close();return}
+        threeViewer=opened;opened.valid=valid;opened.editable=editable;
+        if(editable)await opened.sync(state.placements);
       }catch(error){window.alert(error.message+' 기존 2D 화면을 사용해 주세요.')}
       finally{threeOpening=false;const current=main.querySelector('[data-open-3d]');if(current)current.disabled=false}
     }
@@ -281,7 +289,7 @@
       const seg=`<span class="rt-cg-seg" role="group" aria-label="사진 방향"><button type="button" class="${side==='front'?'rt-cg-seg-on':''}" data-cg-side="front">정면</button><button type="button" class="${side==='rear'?'rt-cg-seg-on':''}" data-cg-side="rear">후면</button></span>`;
       const duoView=duo?`<div class="rt-cg-duo rt-cg-duo-${duo}"><figure><img src="${front}" data-cg-img="front" alt="${esc(previewModel)} 전면 ${kindOf('front')}"><figcaption>정면</figcaption></figure><figure><img src="${rearInfo.src}" data-cg-img="rear" alt="${esc(previewModel)} 후면 ${kindOf('rear')}"><figcaption>후면</figcaption></figure></div>`:'';
       const fh=frameShowHeight(previewModel);
-      const preview=`<div class="rt-cg-preview${fh?' rt-cg-scaled':''}"${fh?` style="--rt-fh:${fh}"`:''}>${duo?duoView:`${rearInfo?seg:''}${img?`<img src="${img}" data-cg-img="${side}" alt="${esc(previewModel)} ${side==='rear'?'후면':'전면'} ${kindOf(side)}">`:'<div class="rt-cg-preview-placeholder">사진 준비 중</div>'}`}<div class="rt-cg-preview-cap"><strong>${esc(previewModel)}</strong><span>${plan?`입력 ${plan[0]} / 출력 ${plan[1]} 슬롯`:'슬롯 구성 제조사 확인 필요'}</span></div>${nextHere}</div>`;
+      const preview=`<div class="rt-cg-preview${fh?' rt-cg-scaled':''}"${fh?` style="--rt-fh:${fh}"`:''}><div class="rt-frame-view-action">${frameButton(previewModel)}</div>${duo?duoView:`${rearInfo?seg:''}${img?`<img src="${img}" data-cg-img="${side}" alt="${esc(previewModel)} ${side==='rear'?'후면':'전면'} ${kindOf(side)}">`:'<div class="rt-cg-preview-placeholder">사진 준비 중</div>'}`}<div class="rt-cg-preview-cap"><strong>${esc(previewModel)}</strong><span>${plan?`입력 ${plan[0]} / 출력 ${plan[1]} 슬롯`:'슬롯 구성 제조사 확인 필요'}</span></div>${nextHere}</div>`;
       return heading('02 / 프레임 선택','구성의 중심이 될 프레임을 선택하세요.',`${state.family} 제품군 · 메인프레임 ${f.models.length}종`)+`<div class="rt-cg-split"><div class="rt-cg-list" role="list">${f.models.map(row).join('')}</div>${preview}</div>${relatedSection(state.family)}${xdmFeature}`;
     }
     function cardChoiceModal(){
@@ -693,7 +701,7 @@
       const doneBanner=completion.total&&!completion.empty?`<div class="rt-slot-done-banner">✓ ${completion.total}개 슬롯을 모두 채웠습니다 · 구성 완성</div>`:'';
       const legend=`<div class="rt-slot-legend"><span><i class="rt-slot-legend-dot rt-slot-legend-empty"></i>빈 슬롯</span><span><i class="rt-slot-legend-dot rt-slot-legend-installed"></i>장착한 카드</span><span><i class="rt-slot-legend-dot rt-slot-legend-blank"></i>블랭크 커버</span><span><i class="rt-slot-legend-dot rt-slot-legend-selecting"></i>선택 중</span></div>${signalLegend()}`;
       const fillBar=completion.empty?`<div class="rt-slot-fillbar"><span>비어 있는 슬롯 <b>${completion.empty}개</b> — 카드를 더 넣지 않을 슬롯은 블랭크 커버로 막아 구성을 완성하세요.</span><button type="button" class="rt-button rt-primary" data-action="fill-blanks">남은 ${completion.empty}칸 블랭크로 채우기</button></div>`:'';
-      return doneBanner+heading('03 / 카드 슬롯','후면의 빈 슬롯을 눌러 카드를 장착하세요.',`${esc(model)} · ${layoutText}`)+(Object.values(state.placements).some(value=>value!=='BLANK')?cardsSubTabs():'')+`<div class="rt-config-stage"><section class="rt-rack-canvas"><div class="rt-rack-toolbar"><div><span class="rt-eyebrow">후면</span><h3>${esc(model)}</h3></div><div class="rt-rack-toolbar-side"><div class="rt-frame-count"><span><b>${inputCards}</b> / ${inputSlots.length} 입력</span><span><b>${outputCards}</b> / ${outputSlots.length} 출력</span></div>${threeFrames.includes(model)?'<button type="button" class="rt-button" data-open-3d>3D로 구성</button>':''}<a class="rt-button rt-frame-info-link" href="product-${state.family.toLowerCase()}.html#products/${state.family.toLowerCase()}" target="_blank" rel="noopener" title="새 탭에서 ${esc(state.family)} 시리즈 제품정보를 엽니다(구성은 그대로 저장됩니다)">${esc(state.family)} 제품정보 <span aria-hidden="true">↗</span></a></div></div><div class="rt-rack-scroll">${photoRack||`<div class="rt-rack rt-rack-${layout}" style="--rt-rack-columns:${columns};--rt-rack-rows:${Math.max(1,Math.ceil(inputSlots.length/columns))*2};--rt-bank-slots:${columns};--rt-slot-ratio:${slotRatios[state.family]||9.7}"><span class="rt-rack-ear" aria-hidden="true"></span><div class="rt-rack-body">${bank('input',inputSlots)}${bank('output',outputSlots)}<div class="rt-rack-psu" aria-hidden="true"><strong>RTCOM</strong><span>${esc(model)}</span><i></i><small>제어</small><i></i><small>전원</small></div></div><span class="rt-rack-ear" aria-hidden="true"></span></div>`}</div>${photo||layout!=='h'?'<p class="rt-rack-scroll-hint">좌우로 밀어서 후면 전체를 볼 수 있습니다.</p>':''}${count?'':'<p class="rt-stage-warning">이 프레임은 제조사 후면 도면과 카드 허용표를 확보하기 전까지 논리 도식으로 표시합니다. 물리 설치 위치로 사용하지 마세요.</p>'}${count&&!photo?`<p class="rt-rack-note">${state.family==='VDM'?'VDM 매뉴얼에는 이 프레임의 선 도면만 있어, 슬롯 수는 매뉴얼 기준으로 하고 배치는 도면을 단순화한 그림으로 표시합니다.':'이 프레임은 매뉴얼에 후면 사진이 없어 슬롯 배치를 그림으로 표시합니다.'}</p>`:''}${legend}${cardInfoBar()}${fillBar}</section>${configurationSummary()}</div>${cardChoiceModal()}${tapBanner()}`;
+      return doneBanner+heading('03 / 카드 슬롯','후면의 빈 슬롯을 눌러 카드를 장착하세요.',`${esc(model)} · ${layoutText}`)+(Object.values(state.placements).some(value=>value!=='BLANK')?cardsSubTabs():'')+`<div class="rt-config-stage"><section class="rt-rack-canvas"><div class="rt-rack-toolbar"><div><span class="rt-eyebrow">후면</span><h3>${esc(model)}</h3></div><div class="rt-rack-toolbar-side"><div class="rt-frame-count"><span><b>${inputCards}</b> / ${inputSlots.length} 입력</span><span><b>${outputCards}</b> / ${outputSlots.length} 출력</span></div>${frameButton(model)}<a class="rt-button rt-frame-info-link" href="product-${state.family.toLowerCase()}.html#products/${state.family.toLowerCase()}" target="_blank" rel="noopener" title="새 탭에서 ${esc(state.family)} 시리즈 제품정보를 엽니다(구성은 그대로 저장됩니다)">${esc(state.family)} 제품정보 <span aria-hidden="true">↗</span></a></div></div><div class="rt-rack-scroll">${photoRack||`<div class="rt-rack rt-rack-${layout}" style="--rt-rack-columns:${columns};--rt-rack-rows:${Math.max(1,Math.ceil(inputSlots.length/columns))*2};--rt-bank-slots:${columns};--rt-slot-ratio:${slotRatios[state.family]||9.7}"><span class="rt-rack-ear" aria-hidden="true"></span><div class="rt-rack-body">${bank('input',inputSlots)}${bank('output',outputSlots)}<div class="rt-rack-psu" aria-hidden="true"><strong>RTCOM</strong><span>${esc(model)}</span><i></i><small>제어</small><i></i><small>전원</small></div></div><span class="rt-rack-ear" aria-hidden="true"></span></div>`}</div>${photo||layout!=='h'?'<p class="rt-rack-scroll-hint">좌우로 밀어서 후면 전체를 볼 수 있습니다.</p>':''}${count?'':'<p class="rt-stage-warning">이 프레임은 제조사 후면 도면과 카드 허용표를 확보하기 전까지 논리 도식으로 표시합니다. 물리 설치 위치로 사용하지 마세요.</p>'}${count&&!photo?`<p class="rt-rack-note">${state.family==='VDM'?'VDM 매뉴얼에는 이 프레임의 선 도면만 있어, 슬롯 수는 매뉴얼 기준으로 하고 배치는 도면을 단순화한 그림으로 표시합니다.':'이 프레임은 매뉴얼에 후면 사진이 없어 슬롯 배치를 그림으로 표시합니다.'}</p>`:''}${legend}${cardInfoBar()}${fillBar}</section>${configurationSummary()}</div>${cardChoiceModal()}${tapBanner()}`;
     }
     // 0.173 03 카드 슬롯 ② 신호 입력(사용자 결정 2026-09-29 "추천A대로 진행해줘", 사용자 제공 표 형식: 입력슬롯·슬롯내·신호명 / 신호명·출력슬롯·슬롯내).
     // 카드를 다 꽂은 뒤 포트마다 실제 신호명(PC·CAM1 …)을 적는다. 값은 portAssignments["슬롯:포트"].assignedDevice(JSON schema 3에 원래 있던 빈 칸)에 넣으므로
@@ -867,9 +875,9 @@ ${figure?`<h2 class="rt-rp-h"><i>1</i>후면 슬롯 배치</h2><div class="rt-rp
       if(tapCard&&!card(tapCard))tapCard=null;
       if(tapMove&&!Object.prototype.hasOwnProperty.call(state.placements,tapMove))tapMove=null;
       if(signalView&&!Object.values(state.placements).some(value=>value!=='BLANK'))signalView=false;
-      if(threeViewer&&(state.step!==2||state.model!==threeViewer.model))threeViewer.close();
+      if(threeViewer&&!threeViewer.valid())threeViewer.close();
       main.innerHTML=state.step===2&&signalView?signalsView():[familyView,chassisViewV2,cardsViewV4,linksViewV4,reviewViewV2,exportView][state.step]();
-      if(threeViewer)threeViewer.sync(state.placements).catch(error=>{threeViewer?.close();window.alert(error.message)});
+      if(threeViewer?.editable)threeViewer.sync(state.placements).catch(error=>{threeViewer?.close();window.alert(error.message)});
       openCardModal();
       const tapDir=tapMode()?(tapMove?slotDir(tapMove):tapCard?cardDir(tapCard):null):null;
       root.classList.toggle('rt-tap-input',tapDir==='input');root.classList.toggle('rt-tap-output',tapDir==='output');

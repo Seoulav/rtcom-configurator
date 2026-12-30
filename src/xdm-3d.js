@@ -14,8 +14,15 @@ globalThis.Rt3D = (() => {
     if (!response.ok) throw new Error('3D 슬롯 자료를 받지 못했습니다.');
     return response.json();
   };
-  async function open({model, variant, coverLayout, placements = {}, host, expand, initialSlot, describe, install, onSlot, onClose, onMount, choices = [], onVariant}) {
+  async function open({model, frameFamily, expectedSlots, variant, coverLayout, placements = {}, host, expand, initialSlot, describe, install, onSlot, onClose, onMount, choices = [], onVariant}) {
     if (!document.createElement('canvas').getContext('webgl2')) throw new Error('WebGL 2를 사용할 수 없습니다.');
+    if(frameFamily){
+      const manifest=await loadJson('models/manifest.json');
+      const frame=manifest[frameFamily.toLowerCase()]?.variants.find(v=>v.kind==='frame'&&v.label===model);
+      if(!frame)throw new Error('본체 모형을 찾을 수 없습니다.');
+      coverLayout=frame.slots;
+      variant={...frame,slots:undefined};
+    }
     const [kit, spec] = await Promise.all([loadRuntime(), variant?.slots ? loadJson(variant.slots) : variant ? null : loadJson(model==='XDM-36'?'slots.json':'models/slots/'+model.toLowerCase()+'.json')]);
     const {T, OrbitControls, decode, light, legend} = kit;
     if (spec && spec.model !== model) throw new Error('모형과 슬롯 자료의 모델이 다릅니다.');
@@ -24,7 +31,7 @@ globalThis.Rt3D = (() => {
     panel.setAttribute('aria-label', model + ' 3D 보기');
     panel.innerHTML = '<header><strong></strong><nav><button type="button" data-view="front">앞면</button><button type="button" data-view="back">뒷면</button><button type="button" data-view="reset">처음 위치</button><button type="button" data-three-undo>실행 취소</button><button type="button" data-three-redo>다시 실행</button><button type="button" data-three-close>2D로 돌아가기</button></nav></header><div class="rt-three-stage"></div><p class="rt-three-hint">끌어서 회전 · 휠 또는 두 손가락으로 확대합니다.</p><div class="rt-three-slots" aria-label="3D 슬롯 선택"></div><p class="rt-three-status" role="status">3D 모형을 불러오는 중…</p><progress class="rt-three-progress" max="100" aria-label="3D 모형 다운로드 진행"></progress>';
     panel.querySelector('strong').textContent = model + ' 3D 보기';
-    if(!spec){panel.querySelector('[data-three-undo]').remove();panel.querySelector('[data-three-redo]').remove();panel.querySelector('[data-three-close]').textContent='제품 화면으로 돌아가기'}
+    if(!spec){panel.querySelector('[data-three-undo]').remove();panel.querySelector('[data-three-redo]').remove();panel.querySelector('[data-three-close]').textContent=frameFamily?'구성기로 돌아가기':'제품 화면으로 돌아가기'}
     if(choices.length>1){
       const picker=document.createElement('select');picker.className='rt-three-variant';picker.disabled=true;picker.setAttribute('aria-label','3D 모형 선택');
       for(const kind of ['frame','card','unit']){
@@ -262,15 +269,31 @@ globalThis.Rt3D = (() => {
     try{
       const frame=await modelFile(variant?.glb||spec.frame);
       if(closed)return {close,sync,get closed(){return closed}};
+      let bodyOnly=false,unsupported=false;
       // Appearance-only frames have no verified openings.
       if(coverLayout){
         const layout=await loadJson(coverLayout);
         if(closed)return {close,sync,get closed(){return closed}};
-        if(layout.slots.length){
-          const cover=await modelFile(layout.cards.BLANK.file);
-          if(closed)return {close,sync,get closed(){return closed}};
-          for(const slot of layout.slots)scene.add(coverFor(cover,layout,slot));
-        }
+        unsupported=layout.slots.some(slot=>placements[slot.id]&&!slot.allowed.includes(placements[slot.id]));
+        const matches=!unsupported&&layout.model===model&&layout.slots.length&&(!expectedSlots||
+          (layout.slots.length===expectedSlots.length&&layout.slots.every((slot,i)=>
+            slot.id===expectedSlots[i].id&&slot.dir===expectedSlots[i].dir)));
+        if(matches){
+          for(const slot of layout.slots){
+            const id=placements[slot.id]||'BLANK';
+            const template=await modelFile(layout.cards[id].file);
+            if(closed)return {close,sync,get closed(){return closed}};
+            if(id==='BLANK')scene.add(coverFor(template,layout,slot));
+            else{
+              const card=template.clone();
+              card.position.fromArray(slot.position);
+              card.rotation.set(...slot.rotation);
+              if(slot.scale)card.scale.multiply(new T.Vector3(...slot.scale));
+              if(model==='VDM-16X')card.scale.y*=.2222/(.145*slot.scale[1]);
+              scene.add(card);
+            }
+          }
+        }else bodyOnly=true;
       }
       scene.add(frame);
       {
@@ -280,11 +303,13 @@ globalThis.Rt3D = (() => {
           fitWidth=Math.max(size.x/2,.008);fitHeight=Math.max(size.y/2,.008);fitDepth=Math.max(size.z/2,.008);
           controls.minDistance=Math.max(.01,Math.min(size.x,size.y,size.z)/3);
           controls.maxDistance=Math.max(2,size.length()*10);
+          // Keep the thin cover face distinct from its backing at full-frame distance.
+          if(coverLayout&&model==='XDM-216')camera.near=.03;
           camera.far=Math.max(12,size.length()*20);camera.updateProjectionMatrix();
         }
       }
       if(variant?.notice){const note=document.createElement('p');note.className='rt-three-notice';note.textContent=variant.notice;stage.after(note)}
-      resize();if(spec){await sync(placements);ready=true;slots.querySelectorAll('[data-install]').forEach(b=>b.disabled=false);updateControls(currentPlacements);}else {status.textContent='모형을 표시합니다.';progress.hidden=true}
+      resize();if(spec){await sync(placements);ready=true;slots.querySelectorAll('[data-install]').forEach(b=>b.disabled=false);updateControls(currentPlacements);}else {status.textContent=unsupported?'슬롯 자료와 맞지 않는 카드가 있어 본체만 표시합니다.':bodyOnly&&expectedSlots?'슬롯 배치를 확인할 수 없어 본체만 표시합니다.':'모형을 표시합니다.';progress.hidden=true}
       panel.querySelector('.rt-three-variant')?.removeAttribute('disabled');
       return {close,sync,get closed(){return closed}};
     }catch(error){close();throw error}
